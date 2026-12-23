@@ -334,7 +334,27 @@
     let kdsFilter = 'all';
     let kdsOnlyToday = false;
     let cachedLiveOrders = [];
+    let lastRawSheetLength = 0;
     let autoRefreshTimer = null;
+
+    // Forma 1 (Marco Zero à prova de fuso horário): salva índice da última linha da planilha
+    let kdsBaselineRow = 0;
+    let votesBaselineRow = 0;
+    try {
+        kdsBaselineRow = parseInt(localStorage.getItem('mb_kds_baseline_row') || '0', 10) || 0;
+        votesBaselineRow = parseInt(localStorage.getItem('mb_votes_baseline_row') || '0', 10) || 0;
+    } catch (e) {}
+
+    function saveBaseline(key, val) {
+        try { localStorage.setItem(key, String(val)); } catch (e) {}
+    }
+
+    function updateResetButtonsUI() {
+        const kdsRest = document.getElementById('btn-kds-restore');
+        const votesRest = document.getElementById('btn-votes-restore');
+        if (kdsRest) kdsRest.style.display = kdsBaselineRow > 0 ? 'inline-flex' : 'none';
+        if (votesRest) votesRest.style.display = votesBaselineRow > 0 ? 'inline-flex' : 'none';
+    }
 
     function isSameLocalDay(dateObj) {
         if (!dateObj || isNaN(dateObj.getTime())) return true;
@@ -355,8 +375,17 @@
     }
 
     function normalizeSheetOrders(rows) {
+        lastRawSheetLength = rows.length;
+        // Se alguém limpou a planilha manualmente, zera baseline automaticamente
+        if (kdsBaselineRow > rows.length) {
+            kdsBaselineRow = 0;
+            saveBaseline('mb_kds_baseline_row', 0);
+        }
+        updateResetButtonsUI();
+
+        const sliced = kdsBaselineRow > 0 ? rows.slice(kdsBaselineRow) : rows;
         const list = [];
-        rows.slice().reverse().forEach(row => {
+        sliced.slice().reverse().forEach(row => {
             if (!row[1] || row[1] === 'Nome do Cliente') return;
             const rawNome = String(row[1]);
             const alerta = String(row[4] || '');
@@ -408,7 +437,7 @@
         if (statusTxt) {
             statusTxt.innerText = kdsMode === 'sim'
                 ? 'MODO SIMULAÇÃO (EXEMPLO DE SEXTA-FEIRA DE PICO)'
-                : `AO VIVO NO GOOGLE SHEETS${kdsOnlyToday ? ' (APENAS HOJE)' : ''} • ${total} COMANDA(S)`;
+                : `AO VIVO NO GOOGLE SHEETS${kdsBaselineRow > 0 ? ' (ZERADO — SÓ NOVOS)' : ''}${kdsOnlyToday ? ' (APENAS HOJE)' : ''} • ${total} COMANDA(S)`;
         }
 
         const filtered = orders.filter(o => {
@@ -479,6 +508,37 @@
             ? '<i class="fa-solid fa-calendar-day"></i> Só Hoje: ON'
             : '<i class="fa-solid fa-calendar-day"></i> Só Hoje: OFF';
         renderKDS(kdsMode === 'sim' ? SIMULATED_ORDERS : cachedLiveOrders);
+    };
+
+    window.zeroKdsNow = function () {
+        kdsMode = 'live';
+        updateKdsModeButtons();
+        const statusTxt = document.getElementById('kds-status-text');
+        if (statusTxt) statusTxt.innerText = 'ZERANDO KDS — AGUARDANDO NOVOS PEDIDOS...';
+
+        fetch(API_URL)
+            .then(r => r.json())
+            .then(data => {
+                kdsBaselineRow = data.length;
+                saveBaseline('mb_kds_baseline_row', kdsBaselineRow);
+                cachedLiveOrders = [];
+                updateResetButtonsUI();
+                renderKDS([]);
+            })
+            .catch(() => {
+                kdsBaselineRow = Math.max(kdsBaselineRow, lastRawSheetLength);
+                saveBaseline('mb_kds_baseline_row', kdsBaselineRow);
+                cachedLiveOrders = [];
+                updateResetButtonsUI();
+                renderKDS([]);
+            });
+    };
+
+    window.restoreKdsHistory = function () {
+        kdsBaselineRow = 0;
+        saveBaseline('mb_kds_baseline_row', 0);
+        updateResetButtonsUI();
+        fetchLiveKDS();
     };
 
     function updateKdsModeButtons() {
@@ -554,10 +614,18 @@
     let voteAutoTimer = null;
 
     function parseSheetVotes(rows) {
+        lastRawSheetLength = rows.length;
+        if (votesBaselineRow > rows.length) {
+            votesBaselineRow = 0;
+            saveBaseline('mb_votes_baseline_row', 0);
+        }
+        updateResetButtonsUI();
+
+        const sliced = votesBaselineRow > 0 ? rows.slice(votesBaselineRow) : rows;
         // Deduplica por nome do aluno (mantendo sempre o ÚLTIMO voto do aluno caso ele mude de ideia)
         const latestByVoter = new Map();
 
-        rows.forEach(row => {
+        sliced.forEach(row => {
             if (!row[1]) return;
             const rawNome = String(row[1]);
             const alerta = String(row[4] || '');
@@ -617,12 +685,12 @@
             if (voterFeed.length === 0) {
                 feedEl.innerHTML = `<div style="text-align:center; padding:24px 10px; color:#94A3B8; font-size:0.8rem; font-weight:600;">Aguardando votos dos celulares da turma...<br><span style="font-size:0.72rem; color:#64748B;">(No app, role abaixo do Arcade MatchBurger!)</span></div>`;
             } else {
-                const colors = { A: '#94A3B8', B: '#F87171', C: '#FBBF24', D: '#34D399' };
+                // Cor neutra igual para todas as alternativas (100% imparcial!)
                 feedEl.innerHTML = voterFeed.map(v => `
                     <div class="voter-chip">
                         <strong style="color:#F8FAFC; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${v.name}</strong>
                         <span style="display:flex; align-items:center; gap:6px; shrink:0;">
-                            <span style="background:rgba(255,255,255,0.08); color:${colors[v.alt]}; font-weight:900; padding:2px 8px; border-radius:6px;">ALT ${v.alt}</span>
+                            <span style="background:rgba(255,255,255,0.08); color:#FBBF24; font-weight:900; padding:2px 8px; border-radius:6px;">ALT ${v.alt}</span>
                             <small style="color:#64748B;">${v.hora}</small>
                         </span>
                     </div>`).join('');
@@ -641,7 +709,7 @@
                 sheetVotes = parsed.counts;
                 voterFeed = parsed.feed;
                 renderLiveVotes();
-                if (st) st.innerText = `Conectado ao vivo (${voterFeed.length} via celular${voteOnlyToday ? ' hoje' : ''})`;
+                if (st) st.innerText = `Conectado ao vivo (${voterFeed.length} via celular${votesBaselineRow > 0 ? ' • zerado' : ''}${voteOnlyToday ? ' • hoje' : ''})`;
             })
             .catch(() => {
                 if (st) st.innerText = 'Sem conexão — use os botões + / − manuais ao lado';
@@ -679,10 +747,38 @@
         renderLiveVotes();
     };
 
-    window.resetManualVotes = function () {
+    window.zeroVotesNow = function () {
         ['A', 'B', 'C', 'D'].forEach(k => manualVotes[k] = 0);
         document.querySelectorAll('.live-alt-row').forEach(r => r.classList.remove('winner-alt'));
-        renderLiveVotes();
+        const st = document.getElementById('votes-sync-label');
+        if (st) st.innerText = 'Zerando placar — aguardando novos votos...';
+
+        fetch(API_URL)
+            .then(r => r.json())
+            .then(data => {
+                votesBaselineRow = data.length;
+                saveBaseline('mb_votes_baseline_row', votesBaselineRow);
+                sheetVotes = { A: 0, B: 0, C: 0, D: 0 };
+                voterFeed = [];
+                updateResetButtonsUI();
+                renderLiveVotes();
+                if (st) st.innerText = 'Placar zerado! Contabilizando apenas novos votos.';
+            })
+            .catch(() => {
+                votesBaselineRow = Math.max(votesBaselineRow, lastRawSheetLength);
+                saveBaseline('mb_votes_baseline_row', votesBaselineRow);
+                sheetVotes = { A: 0, B: 0, C: 0, D: 0 };
+                voterFeed = [];
+                updateResetButtonsUI();
+                renderLiveVotes();
+            });
+    };
+
+    window.restoreVotesHistory = function () {
+        votesBaselineRow = 0;
+        saveBaseline('mb_votes_baseline_row', 0);
+        updateResetButtonsUI();
+        fetchLiveVotes();
     };
 
     window.crownLiveAlt = function (key) {
@@ -712,6 +808,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         buildDockDotsAndMenu();
         renderMiniStack();
+        updateResetButtonsUI();
         renderLiveVotes();
     });
 })();

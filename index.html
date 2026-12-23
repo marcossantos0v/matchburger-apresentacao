@@ -331,6 +331,12 @@
                     <button type="button" id="btn-kds-sim" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem;" onclick="toggleKdsSimMode()">
                         <i class="fa-solid fa-flask"></i> Modo Simulado
                     </button>
+                    <button type="button" id="btn-kds-reset" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem; border-color:rgba(239,68,68,0.45); color:#FCA5A5;" onclick="zeroKdsNow()" title="Zera a tela agora e mostra apenas novos pedidos">
+                        <i class="fa-solid fa-trash-can"></i> Zerar KDS
+                    </button>
+                    <button type="button" id="btn-kds-restore" class="btn-ghost" style="display:none; padding:8px 12px; font-size:0.74rem;" onclick="restoreKdsHistory()" title="Restaurar histórico completo da planilha">
+                        <i class="fa-solid fa-rotate-left"></i> Restaurar
+                    </button>
                 </div>
             </div>
 
@@ -444,7 +450,7 @@
                     </div>
                 </article>
 
-                <article class="char-card pos-m active" onclick="focusCharacter(this)">
+                <article class="char-card pos-m" onclick="focusCharacter(this)">
                     <div class="char-photo-wrap">
                         <img src="./assets/marcos.jpg" alt="Marcos — Diretor de Operações (COO)">
                         <span class="char-role-badge" style="background:rgba(56,189,248,0.9); color:#0F172A;">Gestor Mediador • COO</span>
@@ -526,8 +532,8 @@
                     <h4>Redesenhar a Espera</h4>
                     <p><strong>Gamificação</strong> — entretém a fila com Bolão + Arcade de 5 jogos (Letícia).</p>
                 </div>
-                <div class="glass-card path-preview-card" style="border-color:rgba(16,185,129,0.45);">
-                    <span class="alt-letter" style="background:rgba(16,185,129,0.2); color:#6EE7B7;">D</span>
+                <div class="glass-card path-preview-card">
+                    <span class="alt-letter">D</span>
                     <h4>Equilibrar o Sistema</h4>
                     <p><strong>Solução Híbrida</strong> — trava de extras no pico + estação KDS + Arcade com KPIs (Marcos).</p>
                 </div>
@@ -550,11 +556,11 @@
                         <div style="display:flex; align-items:center; gap:12px;">
                             <span class="alt-letter" style="width:44px; height:44px; font-size:1.3rem;">A</span>
                             <div>
-                                <div class="alt-author" style="color:#FCA5A5;">Proposta do Seu João (Cozinha)</div>
+                                <div class="alt-author" style="color:#CBD5E1;">Proposta do Seu João (Cozinha)</div>
                                 <h3 class="alt-detail-title">Padronização Total</h3>
                             </div>
                         </div>
-                        <span class="meta-chip" style="border-color:rgba(16,185,129,0.45); color:#6EE7B7;">Lead Time: 10–15 min</span>
+                        <span class="meta-chip" style="border-color:rgba(148,163,184,0.35); color:#E2E8F0;">Lead Time: 10–15 min</span>
                     </div>
 
                     <div class="alt-mechanism-box">
@@ -568,12 +574,12 @@
 
                     <div class="meter-block">
                         <div class="meter-row">
-                            <div class="meter-labels"><span>Eficiência &amp; Agilidade na Chapa</span><span style="color:#6EE7B7;">Muito Alta</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:95%; background:#10B981;"></div></div>
+                            <div class="meter-labels"><span>Eficiência &amp; Agilidade na Chapa</span><span style="color:#E2E8F0;">Muito Alta</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:95%; background:#60A5FA;"></div></div>
                         </div>
                         <div class="meter-row">
-                            <div class="meter-labels"><span>Diferenciação &amp; Ticket Médio</span><span style="color:#FCA5A5;">Queda Brusca</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:28%; background:#EF4444;"></div></div>
+                            <div class="meter-labels"><span>Diferenciação &amp; Ticket Médio</span><span style="color:#E2E8F0;">Baixo</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:28%; background:#60A5FA;"></div></div>
                         </div>
                     </div>
 
@@ -595,11 +601,11 @@
                         <div style="display:flex; align-items:center; gap:12px;">
                             <span class="alt-letter" style="width:44px; height:44px; font-size:1.3rem;">B</span>
                             <div>
-                                <div class="alt-author" style="color:#FBBF24;">Proposta Financeira</div>
+                                <div class="alt-author" style="color:#CBD5E1;">Proposta Financeira</div>
                                 <h3 class="alt-detail-title">Precificação do Gargalo</h3>
                             </div>
                         </div>
-                        <span class="meta-chip" style="border-color:rgba(239,68,68,0.45); color:#FCA5A5;">Extras +40% a 50%</span>
+                        <span class="meta-chip" style="border-color:rgba(148,163,184,0.35); color:#E2E8F0;">Extras +40% a 50%</span>
                     </div>
 
                     <div class="alt-mechanism-box">
@@ -613,12 +619,12 @@
 
                     <div class="meter-block">
                         <div class="meter-row">
-                            <div class="meter-labels"><span>Margem sobre Personalizados</span><span style="color:#FBBF24;">Alta</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:84%; background:#F59E0B;"></div></div>
+                            <div class="meter-labels"><span>Margem sobre Personalizados</span><span style="color:#E2E8F0;">Alta</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:84%; background:#60A5FA;"></div></div>
                         </div>
                         <div class="meter-row">
-                            <div class="meter-labels"><span>Risco de Rejeição em Capanema</span><span style="color:#FCA5A5;">Crítico</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:92%; background:#EF4444;"></div></div>
+                            <div class="meter-labels"><span>Risco de Rejeição em Capanema</span><span style="color:#E2E8F0;">Alto</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:92%; background:#60A5FA;"></div></div>
                         </div>
                     </div>
 
@@ -643,7 +649,7 @@
     <section id="scene-9" class="scene">
         <div class="scene-inner">
             <div class="eyebrow reveal"><i class="fa-solid fa-magnifying-glass-chart"></i> Etapa 04B • Análise Detalhada (2/2)</div>
-            <h2 class="scene-title reveal d1">Alternativas <span class="accent-amber">C</span> e <span class="accent-green">D</span>: Gamificar ou Equilibrar?</h2>
+            <h2 class="scene-title reveal d1">Alternativas <span class="accent-amber">C</span> e <span class="accent-amber">D</span>: Gamificar ou Equilibrar?</h2>
 
             <div class="alt-detail-grid reveal d1">
                 <!-- ALTERNATIVA C -->
@@ -652,11 +658,11 @@
                         <div style="display:flex; align-items:center; gap:12px;">
                             <span class="alt-letter" style="width:44px; height:44px; font-size:1.3rem;">C</span>
                             <div>
-                                <div class="alt-author" style="color:#FBBF24;">Proposta da Letícia (Marketing)</div>
+                                <div class="alt-author" style="color:#CBD5E1;">Proposta da Letícia (Marketing)</div>
                                 <h3 class="alt-detail-title">Gamificação da Espera</h3>
                             </div>
                         </div>
-                        <span class="meta-chip" style="border-color:rgba(245,158,11,0.45); color:#FDE68A;">Psicologia das Filas</span>
+                        <span class="meta-chip" style="border-color:rgba(148,163,184,0.35); color:#E2E8F0;">Psicologia das Filas</span>
                     </div>
 
                     <div class="alt-mechanism-box">
@@ -669,12 +675,12 @@
 
                     <div class="meter-block">
                         <div class="meter-row">
-                            <div class="meter-labels"><span>Experiência &amp; Engajamento Digital</span><span style="color:#6EE7B7;">Máximo</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:95%; background:#10B981;"></div></div>
+                            <div class="meter-labels"><span>Experiência &amp; Engajamento Digital</span><span style="color:#E2E8F0;">Máximo</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:95%; background:#60A5FA;"></div></div>
                         </div>
                         <div class="meter-row">
-                            <div class="meter-labels"><span>Redução do Tempo Real na Chapa</span><span style="color:#FCA5A5;">Nenhuma (45–55 min)</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:18%; background:#EF4444;"></div></div>
+                            <div class="meter-labels"><span>Redução do Tempo Real na Chapa</span><span style="color:#E2E8F0;">Nenhuma (45–55 min)</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:18%; background:#60A5FA;"></div></div>
                         </div>
                     </div>
 
@@ -691,16 +697,16 @@
                 </article>
 
                 <!-- ALTERNATIVA D -->
-                <article class="glass-card alt-detail-card highlight-d">
+                <article class="glass-card alt-detail-card">
                     <div class="alt-detail-head">
                         <div style="display:flex; align-items:center; gap:12px;">
-                            <span class="alt-letter" style="width:44px; height:44px; font-size:1.3rem; background:rgba(16,185,129,0.22); color:#6EE7B7;">D</span>
+                            <span class="alt-letter" style="width:44px; height:44px; font-size:1.3rem;">D</span>
                             <div>
-                                <div class="alt-author" style="color:#6EE7B7;">Proposta de Consenso do Marcos (COO)</div>
+                                <div class="alt-author" style="color:#CBD5E1;">Proposta de Consenso do Marcos (COO)</div>
                                 <h3 class="alt-detail-title">Solução Híbrida</h3>
                             </div>
                         </div>
-                        <span class="meta-chip" style="border-color:rgba(16,185,129,0.5); color:#6EE7B7;">Caminho Integrado</span>
+                        <span class="meta-chip" style="border-color:rgba(148,163,184,0.35); color:#E2E8F0;">Regras + KDS + Arcade</span>
                     </div>
 
                     <div class="alt-mechanism-box">
@@ -714,12 +720,12 @@
 
                     <div class="meter-block">
                         <div class="meter-row">
-                            <div class="meter-labels"><span>Equilíbrio Processo × Experiência</span><span style="color:#6EE7B7;">Alto</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:88%; background:#10B981;"></div></div>
+                            <div class="meter-labels"><span>Equilíbrio Processo × Experiência</span><span style="color:#E2E8F0;">Alto</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:86%; background:#60A5FA;"></div></div>
                         </div>
                         <div class="meter-row">
-                            <div class="meter-labels"><span>Exigência de Gestão &amp; Disciplina</span><span style="color:#FBBF24;">Alta</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:76%; background:#F59E0B;"></div></div>
+                            <div class="meter-labels"><span>Complexidade &amp; Disciplina de Gestão</span><span style="color:#E2E8F0;">Alta</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:78%; background:#60A5FA;"></div></div>
                         </div>
                     </div>
 
@@ -809,8 +815,11 @@
                     <button type="button" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem;" onclick="toggleVotesToday(this)">
                         <i class="fa-solid fa-calendar-day"></i> Só Hoje: OFF
                     </button>
-                    <button type="button" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem;" onclick="resetManualVotes()">
-                        <i class="fa-solid fa-eraser"></i> Zerar Manuais
+                    <button type="button" id="btn-votes-reset" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem; border-color:rgba(239,68,68,0.45); color:#FCA5A5;" onclick="zeroVotesNow()" title="Zera todos os votos agora e contabiliza apenas novos votos">
+                        <i class="fa-solid fa-trash-can"></i> Zerar Votos
+                    </button>
+                    <button type="button" id="btn-votes-restore" class="btn-ghost" style="display:none; padding:8px 12px; font-size:0.74rem;" onclick="restoreVotesHistory()" title="Restaurar histórico completo de votos da planilha">
+                        <i class="fa-solid fa-rotate-left"></i> Restaurar
                     </button>
                 </div>
             </div>
@@ -843,11 +852,11 @@
                                 <button type="button" class="vote-btn" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('A', -1)">−</button>
                                 <strong id="lv-count-A" style="font-family:var(--font-display); font-size:1.15rem; min-width:20px; text-align:center;">0</strong>
                                 <button type="button" class="vote-btn plus" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('A', 1)">+</button>
-                                <strong id="lv-pct-A" style="min-width:40px; text-align:right; color:#94A3B8; font-size:0.88rem;">0%</strong>
+                                <strong id="lv-pct-A" style="min-width:40px; text-align:right; color:#E2E8F0; font-size:0.88rem;">0%</strong>
                                 <button type="button" class="btn-crown" onclick="crownLiveAlt('A')" title="Marcar como decisão final">👑</button>
                             </div>
                         </div>
-                        <div class="live-bar-track"><div id="lv-bar-A" class="live-bar-fill" style="background:#94A3B8;"></div></div>
+                        <div class="live-bar-track"><div id="lv-bar-A" class="live-bar-fill" style="background:linear-gradient(90deg, #3B82F6, #60A5FA);"></div></div>
                     </div>
 
                     <!-- ROW B -->
@@ -862,11 +871,11 @@
                                 <button type="button" class="vote-btn" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('B', -1)">−</button>
                                 <strong id="lv-count-B" style="font-family:var(--font-display); font-size:1.15rem; min-width:20px; text-align:center;">0</strong>
                                 <button type="button" class="vote-btn plus" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('B', 1)">+</button>
-                                <strong id="lv-pct-B" style="min-width:40px; text-align:right; color:#FCA5A5; font-size:0.88rem;">0%</strong>
+                                <strong id="lv-pct-B" style="min-width:40px; text-align:right; color:#E2E8F0; font-size:0.88rem;">0%</strong>
                                 <button type="button" class="btn-crown" onclick="crownLiveAlt('B')" title="Marcar como decisão final">👑</button>
                             </div>
                         </div>
-                        <div class="live-bar-track"><div id="lv-bar-B" class="live-bar-fill" style="background:#EF4444;"></div></div>
+                        <div class="live-bar-track"><div id="lv-bar-B" class="live-bar-fill" style="background:linear-gradient(90deg, #3B82F6, #60A5FA);"></div></div>
                     </div>
 
                     <!-- ROW C -->
@@ -881,11 +890,11 @@
                                 <button type="button" class="vote-btn" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('C', -1)">−</button>
                                 <strong id="lv-count-C" style="font-family:var(--font-display); font-size:1.15rem; min-width:20px; text-align:center;">0</strong>
                                 <button type="button" class="vote-btn plus" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('C', 1)">+</button>
-                                <strong id="lv-pct-C" style="min-width:40px; text-align:right; color:#FBBF24; font-size:0.88rem;">0%</strong>
+                                <strong id="lv-pct-C" style="min-width:40px; text-align:right; color:#E2E8F0; font-size:0.88rem;">0%</strong>
                                 <button type="button" class="btn-crown" onclick="crownLiveAlt('C')" title="Marcar como decisão final">👑</button>
                             </div>
                         </div>
-                        <div class="live-bar-track"><div id="lv-bar-C" class="live-bar-fill" style="background:#F59E0B;"></div></div>
+                        <div class="live-bar-track"><div id="lv-bar-C" class="live-bar-fill" style="background:linear-gradient(90deg, #3B82F6, #60A5FA);"></div></div>
                     </div>
 
                     <!-- ROW D -->
@@ -893,18 +902,18 @@
                         <div class="winner-ribbon">👑 Decisão da Turma</div>
                         <div class="live-alt-head">
                             <div>
-                                <strong style="color:#FFF; font-size:0.95rem;"><span style="color:#6EE7B7; margin-right:6px;">D</span> Solução Híbrida</strong>
+                                <strong style="color:#FFF; font-size:0.95rem;"><span style="color:#FBBF24; margin-right:6px;">D</span> Solução Híbrida</strong>
                                 <span style="font-size:0.74rem; color:#94A3B8; margin-left:6px;">(Consenso Marcos)</span>
                             </div>
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <button type="button" class="vote-btn" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('D', -1)">−</button>
                                 <strong id="lv-count-D" style="font-family:var(--font-display); font-size:1.15rem; min-width:20px; text-align:center;">0</strong>
                                 <button type="button" class="vote-btn plus" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('D', 1)">+</button>
-                                <strong id="lv-pct-D" style="min-width:40px; text-align:right; color:#6EE7B7; font-size:0.88rem;">0%</strong>
+                                <strong id="lv-pct-D" style="min-width:40px; text-align:right; color:#E2E8F0; font-size:0.88rem;">0%</strong>
                                 <button type="button" class="btn-crown" onclick="crownLiveAlt('D')" title="Marcar como decisão final">👑</button>
                             </div>
                         </div>
-                        <div class="live-bar-track"><div id="lv-bar-D" class="live-bar-fill" style="background:linear-gradient(90deg, #10B981, #34D399);"></div></div>
+                        <div class="live-bar-track"><div id="lv-bar-D" class="live-bar-fill" style="background:linear-gradient(90deg, #3B82F6, #60A5FA);"></div></div>
                     </div>
                 </div>
 
@@ -964,7 +973,7 @@
                 </div>
             </div>
 
-            <!-- ABA 2: SÍNTESE COMPARATIVA DAS ALTERNATIVAS À LUZ DA TEORIA -->
+            <!-- ABA 2: SÍNTESE COMPARATIVA DAS ALTERNATIVAS À LUZ DA TEORIA (100% NEUTRA) -->
             <div id="tab-veredito" class="closing-tab-pane">
                 <div class="verdict-grid">
                     <div class="glass-card verdict-card">
@@ -973,7 +982,7 @@
                         <p>Restabelece o Lead Time de 10–15 min via padronização operacional (<strong>Yue &amp; Lencastre, 2020; Badal, 2017</strong>), mas sacrifica a experiência e tende a derrubar o ticket médio.</p>
                     </div>
                     <div class="glass-card verdict-card">
-                        <span class="pillar-badge" style="color:#FCA5A5;">Alternativa B • Precificação do Gargalo</span>
+                        <span class="pillar-badge">Alternativa B • Precificação do Gargalo</span>
                         <h4>Protege a margem — mas ameaça a fidelização</h4>
                         <p>Usa o preço como filtro de demanda, porém consumidores apresentam alta sensibilidade a reajustes abruptos percebidos como abusivos (<strong>Lyra et al., 2018</strong>).</p>
                     </div>
@@ -982,8 +991,8 @@
                         <h4>Alivia a percepção — mas não resolve a chapa</h4>
                         <p>Engaja e reduz ansiedade na fila (<strong>Pedrosa, 2015; Franke &amp; Berté, 2025</strong>), porém não corrige o desequilíbrio entre demanda e capacidade na cozinha (<strong>Vasconcellos et al., 2026; Silva et al., 2020</strong>).</p>
                     </div>
-                    <div class="glass-card verdict-card" style="border-color:rgba(16,185,129,0.5); background:rgba(16,185,129,0.08);">
-                        <span class="pillar-badge" style="color:#6EE7B7;">Alternativa D • Solução Híbrida (Caminho Integrado)</span>
+                    <div class="glass-card verdict-card">
+                        <span class="pillar-badge">Alternativa D • Solução Híbrida</span>
                         <h4>Integra disciplina operacional, dados e experiência</h4>
                         <p>Combina trava de adicionais no pico e estação Linha Rápida no KDS (<strong>Lima &amp; Brito, 2021</strong>) com Arcade monitorado por indicadores de tempo e satisfação (<strong>Vasconcellos et al., 2026; Franke &amp; Berté, 2025</strong>).</p>
                     </div>
