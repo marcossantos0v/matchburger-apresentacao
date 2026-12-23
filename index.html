@@ -19,7 +19,6 @@
         <canvas id="ember-canvas"></canvas>
 
         <div class="scene-inner hero-grid">
-            <!-- LADO ESQUERDO: MARCA, TÍTULO DE IMPACTO E EQUIPE -->
             <div>
                 <div class="brand-lockup reveal">
                     <img src="./assets/logo.png" alt="Logotipo Oficial MatchBurger">
@@ -40,13 +39,13 @@
                 </h1>
 
                 <p class="scene-subtitle reveal d2">
-                    Customização em massa, mais de <strong>211 trilhões</strong> de combinações e um dilema real de gestão entre Marketing e Operações.
+                    Customização em massa, mais de <strong>211 trilhões</strong> de combinações possíveis e um dilema real de gestão entre Marketing e Operações.
                 </p>
 
                 <div class="hero-meta-strip reveal d2">
                     <div class="meta-chip"><strong>51</strong> Ingredientes</div>
                     <div class="meta-chip"><strong>10–15 min</strong> → <strong style="color:#FCA5A5;">55 min</strong></div>
-                    <div class="meta-chip"><strong>Simulação ao Vivo</strong> + KDS Real</div>
+                    <div class="meta-chip"><strong>Simulação ao Vivo</strong> + KDS &amp; Votação Real</div>
                 </div>
 
                 <div class="reveal d3" style="display:flex; flex-wrap:wrap; gap:12px;">
@@ -69,12 +68,10 @@
                 </div>
             </div>
 
-            <!-- LADO DIREITO: PALCO DO HAMBÚRGUER GIGANTE 2.5D INTERATIVO -->
             <div id="burger-stage" class="burger-stage-wrap reveal d2">
                 <div class="burger-glow-ring"></div>
                 <div id="burger-3d-rig" class="burger-3d-rig">
                     <div class="burger-shadow"></div>
-                    <!-- Camadas 2.5D injetadas por js/burger-hero.js -->
                 </div>
                 <div class="burger-controls">
                     <button type="button" id="btn-explode-burger" class="btn-amber">
@@ -89,7 +86,7 @@
     </section>
 
     <!-- =====================================================================
-         CENA 02 — O MUNDO DA MATCHBURGER (ETAPA 1 — IMERSÃO)
+         CENA 02 — O MUNDO DA MATCHBURGER (ETAPA 01 — IMERSÃO)
     ===================================================================== -->
     <section id="scene-2" class="scene">
         <div class="scene-inner">
@@ -99,15 +96,15 @@
             <div class="immersion-grid">
                 <div>
                     <p class="scene-subtitle reveal d1">
-                        Nascida no centro de <strong>Capanema/PA</strong>, a MatchBurger uniu gastronomia artesanal, orgulho paraense e jornada digital interativa.
+                        Fundada no centro de <strong>Capanema/PA</strong>, a MatchBurger apostou no <strong>Marketing de Experiência</strong>: unir gastronomia artesanal, orgulho regional e uma jornada digital envolvente.
                     </p>
 
                     <div class="regional-highlights reveal d2">
                         <div class="glass-card highlight-row">
                             <div class="highlight-icon">🌿</div>
                             <div>
-                                <h4>Identidade Paraense</h4>
-                                <p><strong>O Paraense</strong> (charque, queijo do Marajó, jambú e geleia de pimenta) + sucos naturais de cupuaçu e bacuri.</p>
+                                <h4>Orgulho da Culinária Paraense</h4>
+                                <p>Lanche assinatura <strong>O Paraense</strong> (charque, queijo do Marajó, jambú e geleia de pimenta) + sucos naturais de <strong>cupuaçu</strong> e <strong>bacuri</strong>.</p>
                             </div>
                         </div>
 
@@ -115,21 +112,20 @@
                             <div class="highlight-icon">📱</div>
                             <div>
                                 <h4>Web App Mobile-First Próprio</h4>
-                                <p>Acesso direto via QR Code nas mesas ou balcão — o pedido vira experiência lúdica e autônoma.</p>
+                                <p>Acessível direto pelo celular via QR Code nas mesas e no balcão — transformando o ato de pedir em um momento lúdico e autônomo.</p>
                             </div>
                         </div>
 
                         <div class="glass-card highlight-row">
-                            <div class="highlight-icon">📈</div>
+                            <div class="highlight-icon">🚀</div>
                             <div>
-                                <h4>Efeito Imediato nas Vendas</h4>
-                                <p>Público jovem engajado nas redes sociais e <strong>ticket médio dobrado</strong> nos primeiros meses.</p>
+                                <h4>Sucesso Comercial Explosivo</h4>
+                                <p>Público jovem e universitário engajado nas redes sociais, compartilhando criações e <strong>dobrando o ticket médio</strong> nos primeiros meses.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- GALERIA CINEMATOGRÁFICA DAS FOTOS REAIS -->
                 <div class="cinema-showcase reveal d2">
                     <div class="cinema-main-frame" onclick="expandCurrentPhoto()" title="Clique para ampliar em tela cheia">
                         <img id="cinema-main-img" src="./assets/frente.jpg" alt="Fachada MatchBurger">
@@ -175,43 +171,54 @@
                         <div class="glass-card pillar-card">
                             <span class="pillar-badge">01 • Acesso Ágil</span>
                             <h4>Conta &amp; Pedido Rápido</h4>
-                            <p>Login social ou nome rápido com geração de senha única (<strong>#100 a #999</strong>).</p>
+                            <p>Login (Google, Facebook, Criar Conta) ou Pedido Rápido com senha aleatória única (<strong>#100 a #999</strong>).</p>
                         </div>
                         <div class="glass-card pillar-card">
                             <span class="pillar-badge">02 • Linha Rápida</span>
                             <h4>48 Itens Padronizados</h4>
-                            <p>3 Combos (R$ 32,90–59,90), 12 Clássicos, 6 Porções e 27 Bebidas.</p>
+                            <p>3 Combos (R$ 32,90–59,90), 12 Clássicos (<em>O Paraense, Surf &amp; Turf, Veg, Low Carb Shape</em>), 6 Porções e 27 Bebidas.</p>
                         </div>
                         <div class="glass-card pillar-card">
                             <span class="pillar-badge">03 • Retenção &amp; Ticket</span>
-                            <h4>Fidelidade + Roleta</h4>
-                            <p>10 pedidos = <strong>R$ 20 OFF</strong> (&gt; R$ 50). Compras <strong>&gt; R$ 150</strong> giram a Roleta (5%–30% OFF).</p>
+                            <h4>Fidelidade, Roleta &amp; Bolão</h4>
+                            <p>10 pedidos = <strong>R$ 20 OFF</strong> (&gt; R$ 50) • Compras <strong>&gt; R$ 150</strong> liberam Roleta (5%–30% OFF) • <strong>Bolão do Atraso</strong> no gargalo.</p>
                         </div>
                         <div class="glass-card pillar-card" style="border-color:rgba(245,158,11,0.45); background:rgba(245,158,11,0.08);">
                             <span class="pillar-badge" style="color:#FCA5A5;">04 • Carro-Chefe</span>
-                            <h4>"Monte o Seu" 2.5D</h4>
-                            <p>Chapa virtual em <strong>7 etapas</strong> e <strong>51 ingredientes</strong> que caem na tela em tempo real.</p>
+                            <h4>Construtor "Monte o Seu" 2.5D</h4>
+                            <p>Botão central <strong>CRIAR</strong> com chapa virtual em <strong>7 etapas</strong> onde as camadas caem e empilham ao vivo.</p>
                         </div>
                     </div>
 
-                    <!-- EXPLOSÃO COMBINATÓRIA ANIMADA -->
+                    <!-- AS 7 ETAPAS EXATAS DO CONSTRUTOR -->
+                    <div class="stages-strip reveal d2">
+                        <span class="stage-pill">1. Base (5 pães/Alface)</span>
+                        <span class="stage-pill">2. Proteínas</span>
+                        <span class="stage-pill">3. Queijos</span>
+                        <span class="stage-pill">4. Frios &amp; Carnes</span>
+                        <span class="stage-pill">5. Saladas</span>
+                        <span class="stage-pill">6. Crocância</span>
+                        <span class="stage-pill">7. Molhos</span>
+                    </div>
+
+                    <!-- EXPLOSÃO COMBINATÓRIA COM NÚMERO EXATO -->
                     <div class="combo-math-strip reveal d2">
                         <div class="math-stat">
                             <div class="num" id="stat-51">51</div>
-                            <div class="lbl">Ingredientes Disponíveis</div>
+                            <div class="lbl">Ingredientes</div>
                         </div>
                         <div class="math-stat">
                             <div class="num" id="stat-907k">907.200</div>
                             <div class="lbl">1 Item por Etapa</div>
                         </div>
                         <div class="math-stat">
-                            <div class="num red" id="stat-211t">+211 Tri</div>
-                            <div class="lbl">Múltipla Escolha (∞ com +)</div>
+                            <div class="num red" style="font-size:clamp(1.05rem,1.65vw,1.45rem);">211.106.232.532.992</div>
+                            <div class="lbl">Múltipla Escolha (e ∞ com +)</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- MINI-CONSTRUTOR AO VIVO NO PRÓPRIO SLIDE -->
+                <!-- MINI-CONSTRUTOR AO VIVO -->
                 <div class="glass-card mini-builder-box reveal d2">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <div>
@@ -262,22 +269,22 @@
                     <div class="glass-card qr-step">
                         <div class="step-num">1</div>
                         <div>
-                            <h4 style="font-weight:800; font-size:1rem;">Escaneie o QR Code</h4>
-                            <p style="font-size:0.82rem; color:#94A3B8;">Abre instantaneamente no navegador do celular.</p>
+                            <h4 style="font-weight:800; font-size:1rem;">Escaneie o QR Code ao lado</h4>
+                            <p style="font-size:0.82rem; color:#94A3B8;">Abre direto no navegador em tela cheia, sem instalar nada.</p>
                         </div>
                     </div>
                     <div class="glass-card qr-step">
                         <div class="step-num">2</div>
                         <div>
-                            <h4 style="font-weight:800; font-size:1rem;">Digite seu nome &amp; explore o botão CRIAR</h4>
-                            <p style="font-size:0.82rem; color:#94A3B8;">Teste os 51 ingredientes do <strong>Monte o Seu</strong> ou escolha do cardápio.</p>
+                            <h4 style="font-weight:800; font-size:1rem;">Digite seu nome &amp; teste o botão CRIAR</h4>
+                            <p style="font-size:0.82rem; color:#94A3B8;">Fique à vontade para explorar os 51 ingredientes do <strong>Monte o Seu</strong>.</p>
                         </div>
                     </div>
                     <div class="glass-card qr-step">
                         <div class="step-num">3</div>
                         <div>
-                            <h4 style="font-weight:800; font-size:1rem;">Finalize e aguarde na tela da comanda</h4>
-                            <p style="font-size:0.82rem; color:#94A3B8;">Não feche o app — usaremos a tela do pedido na etapa final!</p>
+                            <h4 style="font-weight:800; font-size:1rem;">Mantenha a tela do pedido aberta</h4>
+                            <p style="font-size:0.82rem; color:#94A3B8;">É nela que vocês vão testar o <strong>Arcade</strong> e <strong>Votar ao Vivo</strong> no final!</p>
                         </div>
                     </div>
                 </div>
@@ -302,7 +309,7 @@
     </section>
 
     <!-- =====================================================================
-         CENA 05 — O COLAPSO DA CHAPA: KDS WIDESCREEN AO VIVO + CONSEQUÊNCIAS
+         CENA 05 — O COLAPSO DA CHAPA: KDS AO VIVO + CONSEQUÊNCIAS REAIS
     ===================================================================== -->
     <section id="scene-5" class="scene">
         <div class="scene-inner">
@@ -312,19 +319,34 @@
                     <h2 class="scene-title">O <span class="accent-red">Colapso</span> da Chapa — Painel KDS.</h2>
                 </div>
                 <div class="kds-toolbar">
-                    <button type="button" class="btn-primary" style="padding:10px 16px; font-size:0.82rem;" onclick="fetchLiveKDS()">
+                    <button type="button" class="btn-primary" style="padding:9px 15px; font-size:0.8rem;" onclick="fetchLiveKDS()">
                         <i class="fa-solid fa-rotate"></i> Atualizar ao Vivo
                     </button>
-                    <button type="button" class="btn-ghost" style="padding:9px 14px; font-size:0.78rem;" onclick="toggleKdsAutoRefresh(this)">
+                    <button type="button" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem;" onclick="toggleKdsAutoRefresh(this)">
                         <i class="fa-solid fa-clock-rotate-left"></i> Auto 10s: OFF
                     </button>
-                    <button type="button" id="btn-kds-sim" class="btn-ghost" style="padding:9px 14px; font-size:0.78rem;" onclick="toggleKdsSimMode()">
+                    <button type="button" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem;" onclick="toggleKdsToday(this)">
+                        <i class="fa-solid fa-calendar-day"></i> Só Hoje: OFF
+                    </button>
+                    <button type="button" id="btn-kds-sim" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem;" onclick="toggleKdsSimMode()">
                         <i class="fa-solid fa-flask"></i> Modo Simulado
                     </button>
                 </div>
             </div>
 
-            <!-- KPIs CALCULADOS EM TEMPO REAL -->
+            <!-- CONTRASTE RÁPIDO VERDE VS VERMELHO -->
+            <div class="kds-contrast-bar reveal d1">
+                <div class="contrast-pill green">
+                    <span>🟢 <strong>Linha Rápida (Padronizados):</strong> Combos e Clássicos prontos</span>
+                    <strong>10–15 min</strong>
+                </div>
+                <div class="contrast-pill red">
+                    <span>🔴 <strong>Alerta de Gargalo (Monte o Seu):</strong> Lanches com 10–15 ingredientes</span>
+                    <strong>45–55 min</strong>
+                </div>
+            </div>
+
+            <!-- KPIs EM TEMPO REAL -->
             <div class="kds-kpi-grid reveal d1">
                 <div class="kds-kpi">
                     <div class="k-label">Comandas na Fila</div>
@@ -360,26 +382,26 @@
                 <div id="kds-cards-grid" class="kds-cards-grid"></div>
             </div>
 
-            <!-- CONSEQUÊNCIAS REAIS DO ESTRAGO (PONTE PARA OS PERSONAGENS) -->
+            <!-- CONSEQUÊNCIAS REAIS DO ESTRAGO -->
             <div class="consequences-strip reveal d3">
                 <div class="consequence-card">
                     <div class="c-ico">😤</div>
                     <div>
                         <h5>Salão Lotado</h5>
-                        <p>Espera saltou de <strong>10–15 min</strong> para até <strong>55 min</strong> no pico.</p>
+                        <p>Consumidores impacientes aguardando até <strong>55 minutos</strong>.</p>
                     </div>
                 </div>
                 <div class="consequence-card">
                     <div class="c-ico">🛵</div>
                     <div>
                         <h5>Entregas Canceladas</h5>
-                        <p>Entregadores recusando corridas pela demora na chapa.</p>
+                        <p>Entregadores cancelando corridas pela demora na saída.</p>
                     </div>
                 </div>
                 <div class="consequence-card">
                     <div class="c-ico">⭐</div>
                     <div>
-                        <h5>Críticas nas Redes</h5>
+                        <h5>Avaliações Negativas</h5>
                         <p><em>"Lanche incrível, mas demora quase uma hora!"</em></p>
                     </div>
                 </div>
@@ -387,7 +409,7 @@
                     <div class="c-ico">🔥</div>
                     <div>
                         <h5>Equipe no Limite</h5>
-                        <p>Cozinha sem sincronia e ameaçando parar no fim de semana.</p>
+                        <p>Cozinha perdeu a sincronia e ameaçou paralisar o turno.</p>
                     </div>
                 </div>
             </div>
@@ -399,14 +421,13 @@
     ===================================================================== -->
     <section id="scene-6" class="scene">
         <div class="scene-inner">
-            <div class="eyebrow reveal"><i class="fa-solid fa-users"></i> Etapa 04A • Conflito Interdepartamental</div>
+            <div class="eyebrow reveal"><i class="fa-solid fa-users"></i> Etapa 04A • Conflito de Interesses</div>
             <h2 class="scene-title reveal d1">Manhã de sábado: <span class="accent-amber">reunião de emergência</span>.</h2>
             <p class="scene-subtitle reveal d1">
-                A mesma inovação que dobrou o ticket médio agora ameaça paralisar a operação. Três visões em rota de colisão:
+                Após o caos da sexta-feira no KDS, os três líderes da MatchBurger se reúnem defendendo visões opostas sobre o futuro do negócio:
             </p>
 
             <div class="characters-grid reveal d2">
-                <!-- LETÍCIA -->
                 <article class="char-card pos-a" onclick="focusCharacter(this)">
                     <div class="char-photo-wrap">
                         <img src="./assets/leticia.jpg" alt="Letícia — Diretora de Marketing (CMO)">
@@ -415,42 +436,43 @@
                     <div class="char-body">
                         <h3>Letícia</h3>
                         <div class="char-sub">Diretora de Marketing (CMO)</div>
+                        <p style="font-size:0.8rem; color:#94A3B8; line-height:1.4;">Idealizadora do Web App e defensora fervorosa do Marketing de Experiência.</p>
                         <p class="char-quote">
-                            "Desligar o 'Monte o Seu' nos transforma em mais uma lanchonete comum. O problema é como o cliente percebe a espera."
+                            "Desligar o 'Monte o Seu' nos transforma em uma lanchonete comum em Capanema. O problema é como o cliente percebe a espera."
                         </p>
-                        <div class="char-focus-tag">🎯 Defende: <strong>Experiência, ticket médio e gamificação</strong></div>
+                        <div class="char-focus-tag">🎯 Prioridade: <strong>Ticket médio, diferenciação e engajamento</strong></div>
                     </div>
                 </article>
 
-                <!-- MARCOS -->
                 <article class="char-card pos-m active" onclick="focusCharacter(this)">
                     <div class="char-photo-wrap">
                         <img src="./assets/marcos.jpg" alt="Marcos — Diretor de Operações (COO)">
-                        <span class="char-role-badge" style="background:rgba(56,189,248,0.9); color:#0F172A;">Mediador • Diretoria</span>
+                        <span class="char-role-badge" style="background:rgba(56,189,248,0.9); color:#0F172A;">Gestor Mediador • COO</span>
                     </div>
                     <div class="char-body">
                         <h3>Marcos</h3>
                         <div class="char-sub" style="color:#7DD3FC;">Diretor de Operações (COO)</div>
+                        <p style="font-size:0.8rem; color:#94A3B8; line-height:1.4;">No centro do fogo cruzado, responde pela sustentabilidade geral da empresa.</p>
                         <p class="char-quote">
-                            "Precisamos estancar as reclamações e reduzir o Lead Time sem destruir o crescimento que conquistamos."
+                            "Precisamos equilibrar fluxo de caixa, reduzir o Lead Time e estancar reclamações sem destruir o crescimento conquistado."
                         </p>
-                        <div class="char-focus-tag">⚖️ Busca: <strong>Equilíbrio, fluxo de caixa e consenso viável</strong></div>
+                        <div class="char-focus-tag">⚖️ Missão: <strong>Mediar o conflito e fechar um acordo viável</strong></div>
                     </div>
                 </article>
 
-                <!-- SEU JOÃO -->
                 <article class="char-card pos-b" onclick="focusCharacter(this)">
                     <div class="char-photo-wrap">
                         <img src="./assets/seujoao.jpg" alt="Seu João — Chefe de Cozinha">
-                        <span class="char-role-badge" style="background:rgba(239,68,68,0.92); color:#FFF;">Posição B • Cozinha</span>
+                        <span class="char-role-badge" style="background:rgba(239,68,68,0.92); color:#FFF;">Posição B • Operações</span>
                     </div>
                     <div class="char-body">
                         <h3>Seu João</h3>
                         <div class="char-sub" style="color:#FCA5A5;">Chefe de Cozinha</div>
+                        <p style="font-size:0.8rem; color:#94A3B8; line-height:1.4;">Veterano da gastronomia, física e mentalmente esgotado na linha de frente.</p>
                         <p class="char-quote">
-                            "É impossível manter padrão, temperatura e agilidade com 211 trilhões de combinações caindo na chapa."
+                            "É impossível manter padrão, temperatura e agilidade com 211 trilhões de combinações caindo na chapa ao mesmo tempo."
                         </p>
-                        <div class="char-focus-tag">🍳 Exige: <strong>Retorno imediato à padronização</strong></div>
+                        <div class="char-focus-tag">🍳 Exigência: <strong>Voltar à padronização para salvar a equipe</strong></div>
                     </div>
                 </article>
             </div>
@@ -458,232 +480,308 @@
     </section>
 
     <!-- =====================================================================
-         CENA 07 — AS 4 ALTERNATIVAS NA MESA + MODO DEBATE AO VIVO
+         CENA 07 — INTRODUÇÃO AO DILEMA GERENCIAL & MAPA DAS 4 ALTERNATIVAS
     ===================================================================== -->
     <section id="scene-7" class="scene">
         <div class="scene-inner">
-            <div class="alt-header-row reveal">
+            <div class="eyebrow reveal"><i class="fa-solid fa-scale-balanced"></i> Etapa 04B • O Dilema Gerencial</div>
+            <h2 class="scene-title reveal d1">Por que essa decisão é <span class="accent-red">tão difícil</span>?</h2>
+
+            <div class="dilemma-banner reveal d1">
                 <div>
-                    <div class="eyebrow reveal"><i class="fa-solid fa-chess"></i> Etapa 04B • Tomada de Decisão</div>
-                    <h2 class="scene-title">4 caminhos sobre a <span class="accent-amber">mesa da diretoria</span>.</h2>
+                    <span class="pillar-badge" style="color:#FCA5A5;">O Paradoxo Central do Caso</span>
+                    <h3 style="font-family:var(--font-display); font-size:clamp(1.35rem,2.2vw,1.9rem); font-weight:900; margin-top:6px; line-height:1.25;">
+                        A mesma ferramenta que gera <span style="color:#FBBF24;">recordes de faturamento</span> é exatamente a que está <span style="color:#F87171;">paralisando a cozinha</span>.
+                    </h3>
+                    <p style="font-size:0.9rem; color:#CBD5E1; margin-top:10px; line-height:1.5;">
+                        Diante do Conselho de Administração, <strong>quatro alternativas estratégicas</strong> entram em negociação — cada uma atacando o problema por um ângulo diferente:
+                    </p>
                 </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <button type="button" id="btn-debate-mode" class="btn-amber" onclick="toggleDebateMode()">
-                        <i class="fa-solid fa-gavel"></i> Ativar Modo Debate
-                    </button>
-                    <button type="button" id="btn-reset-votes" class="btn-ghost" style="display:none;" onclick="resetDebateVotes()">
-                        <i class="fa-solid fa-rotate-left"></i> Zerar Votos
-                    </button>
+                <div style="display:grid; gap:10px;">
+                    <div class="glass-card" style="padding:13px 16px; border-color:rgba(245,158,11,0.35);">
+                        <div style="font-size:0.72rem; color:#FBBF24; font-weight:900; text-transform:uppercase;">Se cortar a personalização</div>
+                        <div style="font-size:0.86rem; font-weight:700; margin-top:2px;">Salva a cozinha, mas arrisca perder ticket e diferenciação.</div>
+                    </div>
+                    <div class="glass-card" style="padding:13px 16px; border-color:rgba(239,68,68,0.35);">
+                        <div style="font-size:0.72rem; color:#FCA5A5; font-weight:900; text-transform:uppercase;">Se não fizer nada na chapa</div>
+                        <div style="font-size:0.86rem; font-weight:700; margin-top:2px;">Mantém o hype, mas perde clientes, entregadores e equipe.</div>
+                    </div>
                 </div>
             </div>
 
-            <div id="alt-grid" class="alt-grid reveal d1">
-                <!-- ALTERNATIVA A -->
-                <div id="alt-card-A" class="glass-card alt-card" onclick="selectAltCard(this)">
-                    <div class="winner-ribbon">👑 Decisão da Turma</div>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span class="alt-letter">A</span>
-                        <span class="alt-author">Proposta Seu João</span>
-                    </div>
-                    <h4>Padronização Total</h4>
-                    <p class="alt-summary">Desligar o "Monte o Seu" e manter apenas Combos, Clássicos, Porções e Bebidas.</p>
-
-                    <div class="meter-block">
-                        <div class="meter-row">
-                            <div class="meter-labels"><span>Agilidade (Lead Time)</span><span style="color:#6EE7B7;">10–15 min</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:95%; background:#10B981;"></div></div>
-                        </div>
-                        <div class="meter-row">
-                            <div class="meter-labels"><span>Diferencial / Ticket</span><span style="color:#FCA5A5;">Baixo</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:30%; background:#EF4444;"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="pros-cons">
-                        <div class="pc-pro"><strong>+</strong> Fim do gargalo e estresse da equipe.</div>
-                        <div class="pc-con"><strong>−</strong> Perde o diferencial e frustra o público jovem.</div>
-                    </div>
-
-                    <div class="debate-box">
-                        <div class="vote-row">
-                            <button type="button" class="vote-btn" onclick="voteAlt('A', -1, event)">−</button>
-                            <div style="text-align:center;">
-                                <span class="vote-count" id="vote-count-A">0</span>
-                                <span style="font-size:0.7rem; color:#94A3B8; display:block;" id="vote-pct-A">0%</span>
-                            </div>
-                            <button type="button" class="vote-btn plus" onclick="voteAlt('A', 1, event)">+</button>
-                        </div>
-                        <div class="vote-bar-wrap"><div class="vote-bar-fill" id="vote-bar-A"></div></div>
-                        <button type="button" class="btn-crown" onclick="crownAlt('A', event)">👑 Marcar Decisão</button>
-                    </div>
+            <!-- MAPA GERAL DOS 4 CAMINHOS (ANTES DE DETALHAR 2 A 2) -->
+            <div class="dilemma-paths-grid reveal d2">
+                <div class="glass-card path-preview-card">
+                    <span class="alt-letter">A</span>
+                    <h4>Cortar o Gargalo</h4>
+                    <p><strong>Padronização Total</strong> — desliga o "Monte o Seu" e prioriza velocidade (Seu João).</p>
                 </div>
-
-                <!-- ALTERNATIVA B -->
-                <div id="alt-card-B" class="glass-card alt-card" onclick="selectAltCard(this)">
-                    <div class="winner-ribbon">👑 Decisão da Turma</div>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span class="alt-letter">B</span>
-                        <span class="alt-author">Proposta Financeira</span>
-                    </div>
-                    <h4>Precificação do Gargalo</h4>
-                    <p class="alt-summary">Manter o "Monte o Seu", mas subir <strong>40% a 50%</strong> o preço dos extras.</p>
-
-                    <div class="meter-block">
-                        <div class="meter-row">
-                            <div class="meter-labels"><span>Margem / Filtro</span><span style="color:#FBBF24;">Alto</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:82%; background:#F59E0B;"></div></div>
-                        </div>
-                        <div class="meter-row">
-                            <div class="meter-labels"><span>Risco de Rejeição Local</span><span style="color:#FCA5A5;">Crítico</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:90%; background:#EF4444;"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="pros-cons">
-                        <div class="pc-pro"><strong>+</strong> Filtra excessos e protege a margem.</div>
-                        <div class="pc-con"><strong>−</strong> Imagem elitista/abusiva em Capanema.</div>
-                    </div>
-
-                    <div class="debate-box">
-                        <div class="vote-row">
-                            <button type="button" class="vote-btn" onclick="voteAlt('B', -1, event)">−</button>
-                            <div style="text-align:center;">
-                                <span class="vote-count" id="vote-count-B">0</span>
-                                <span style="font-size:0.7rem; color:#94A3B8; display:block;" id="vote-pct-B">0%</span>
-                            </div>
-                            <button type="button" class="vote-btn plus" onclick="voteAlt('B', 1, event)">+</button>
-                        </div>
-                        <div class="vote-bar-wrap"><div class="vote-bar-fill" id="vote-bar-B"></div></div>
-                        <button type="button" class="btn-crown" onclick="crownAlt('B', event)">👑 Marcar Decisão</button>
-                    </div>
+                <div class="glass-card path-preview-card">
+                    <span class="alt-letter">B</span>
+                    <h4>Filtrar pelo Preço</h4>
+                    <p><strong>Precificação do Gargalo</strong> — encarece os extras em +40% a 50% (Financeira).</p>
                 </div>
-
-                <!-- ALTERNATIVA C -->
-                <div id="alt-card-C" class="glass-card alt-card" onclick="selectAltCard(this)">
-                    <div class="winner-ribbon">👑 Decisão da Turma</div>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span class="alt-letter">C</span>
-                        <span class="alt-author">Proposta Letícia</span>
-                    </div>
-                    <h4>Gamificação da Espera</h4>
-                    <p class="alt-summary">Manter personalização e entreter a fila com <strong>Bolão</strong> + <strong>Arcade (5 jogos)</strong>.</p>
-
-                    <div class="meter-block">
-                        <div class="meter-row">
-                            <div class="meter-labels"><span>Experiência / Engajamento</span><span style="color:#6EE7B7;">Máximo</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:94%; background:#10B981;"></div></div>
-                        </div>
-                        <div class="meter-row">
-                            <div class="meter-labels"><span>Tempo Real na Chapa</span><span style="color:#FCA5A5;">45–55 min</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:22%; background:#EF4444;"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="pros-cons">
-                        <div class="pc-pro"><strong>+</strong> Preserva ticket e reduz ansiedade da fila.</div>
-                        <div class="pc-con"><strong>−</strong> Não alivia o gargalo real da cozinha.</div>
-                    </div>
-
-                    <div class="debate-box">
-                        <div class="vote-row">
-                            <button type="button" class="vote-btn" onclick="voteAlt('C', -1, event)">−</button>
-                            <div style="text-align:center;">
-                                <span class="vote-count" id="vote-count-C">0</span>
-                                <span style="font-size:0.7rem; color:#94A3B8; display:block;" id="vote-pct-C">0%</span>
-                            </div>
-                            <button type="button" class="vote-btn plus" onclick="voteAlt('C', 1, event)">+</button>
-                        </div>
-                        <div class="vote-bar-wrap"><div class="vote-bar-fill" id="vote-bar-C"></div></div>
-                        <button type="button" class="btn-crown" onclick="crownAlt('C', event)">👑 Marcar Decisão</button>
-                    </div>
+                <div class="glass-card path-preview-card">
+                    <span class="alt-letter">C</span>
+                    <h4>Redesenhar a Espera</h4>
+                    <p><strong>Gamificação</strong> — entretém a fila com Bolão + Arcade de 5 jogos (Letícia).</p>
                 </div>
-
-                <!-- ALTERNATIVA D -->
-                <div id="alt-card-D" class="glass-card alt-card selected-alt" onclick="selectAltCard(this)">
-                    <div class="winner-ribbon">👑 Decisão da Turma</div>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <span class="alt-letter" style="background:rgba(245,158,11,0.22);">D</span>
-                        <span class="alt-author">Consenso Marcos</span>
-                    </div>
-                    <h4>Solução Híbrida</h4>
-                    <p class="alt-summary">Trava de extras no pico + Estação exclusiva Linha Rápida no KDS + Arcade com KPIs.</p>
-
-                    <div class="meter-block">
-                        <div class="meter-row">
-                            <div class="meter-labels"><span>Equilíbrio Operacional</span><span style="color:#6EE7B7;">Alto</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:86%; background:#10B981;"></div></div>
-                        </div>
-                        <div class="meter-row">
-                            <div class="meter-labels"><span>Experiência + Ticket</span><span style="color:#FBBF24;">Alto</span></div>
-                            <div class="meter-track"><div class="meter-fill" style="width:85%; background:#F59E0B;"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="pros-cons">
-                        <div class="pc-pro"><strong>+</strong> Une experiência, controle de fila e alívio à equipe.</div>
-                        <div class="pc-con"><strong>−</strong> Exige disciplina gerencial e comunicação clara.</div>
-                    </div>
-
-                    <div class="debate-box">
-                        <div class="vote-row">
-                            <button type="button" class="vote-btn" onclick="voteAlt('D', -1, event)">−</button>
-                            <div style="text-align:center;">
-                                <span class="vote-count" id="vote-count-D">0</span>
-                                <span style="font-size:0.7rem; color:#94A3B8; display:block;" id="vote-pct-D">0%</span>
-                            </div>
-                            <button type="button" class="vote-btn plus" onclick="voteAlt('D', 1, event)">+</button>
-                        </div>
-                        <div class="vote-bar-wrap"><div class="vote-bar-fill" id="vote-bar-D"></div></div>
-                        <button type="button" class="btn-crown" onclick="crownAlt('D', event)">👑 Marcar Decisão</button>
-                    </div>
+                <div class="glass-card path-preview-card" style="border-color:rgba(16,185,129,0.45);">
+                    <span class="alt-letter" style="background:rgba(16,185,129,0.2); color:#6EE7B7;">D</span>
+                    <h4>Equilibrar o Sistema</h4>
+                    <p><strong>Solução Híbrida</strong> — trava de extras no pico + estação KDS + Arcade com KPIs (Marcos).</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- =====================================================================
-         CENA 08 — LIBERAÇÃO DO ARCADE & PERGUNTA DECISÓRIA FINAL
+         CENA 08 — ALTERNATIVAS A E B EM DETALHE (CORTAR VS. PRECIFICAR)
     ===================================================================== -->
     <section id="scene-8" class="scene">
         <div class="scene-inner">
+            <div class="eyebrow reveal"><i class="fa-solid fa-magnifying-glass-chart"></i> Etapa 04B • Análise Detalhada (1/2)</div>
+            <h2 class="scene-title reveal d1">Alternativas <span class="accent-amber">A</span> e <span class="accent-amber">B</span>: Cortar ou Precificar?</h2>
+
+            <div class="alt-detail-grid reveal d1">
+                <!-- ALTERNATIVA A -->
+                <article class="glass-card alt-detail-card">
+                    <div class="alt-detail-head">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span class="alt-letter" style="width:44px; height:44px; font-size:1.3rem;">A</span>
+                            <div>
+                                <div class="alt-author" style="color:#FCA5A5;">Proposta do Seu João (Cozinha)</div>
+                                <h3 class="alt-detail-title">Padronização Total</h3>
+                            </div>
+                        </div>
+                        <span class="meta-chip" style="border-color:rgba(16,185,129,0.45); color:#6EE7B7;">Lead Time: 10–15 min</span>
+                    </div>
+
+                    <div class="alt-mechanism-box">
+                        <strong>Como funciona na prática:</strong>
+                        <ul>
+                            <li>Desliga imediatamente a função <strong>"Monte o Seu"</strong> do aplicativo.</li>
+                            <li>Mantém apenas o cardápio padronizado de <strong>48 itens</strong>: 3 Combos, 12 Clássicos (incluindo <em>O Paraense</em>), 6 Porções e 27 Bebidas.</li>
+                            <li>Toda a cozinha volta a operar em linha rápida previsível.</li>
+                        </ul>
+                    </div>
+
+                    <div class="meter-block">
+                        <div class="meter-row">
+                            <div class="meter-labels"><span>Eficiência &amp; Agilidade na Chapa</span><span style="color:#6EE7B7;">Muito Alta</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:95%; background:#10B981;"></div></div>
+                        </div>
+                        <div class="meter-row">
+                            <div class="meter-labels"><span>Diferenciação &amp; Ticket Médio</span><span style="color:#FCA5A5;">Queda Brusca</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:28%; background:#EF4444;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="alt-pc-split">
+                        <div class="pc-box pro">
+                            <h5>✅ Prós</h5>
+                            Lead Time volta para <strong>10–15 minutos</strong>, a cozinha recupera controle total e o estresse da equipe acaba.
+                        </div>
+                        <div class="pc-box con">
+                            <h5>⚠️ Contras</h5>
+                            Perda imediata do principal diferencial de Marketing de Experiência, queda provável do ticket médio e frustração dos clientes jovens.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ALTERNATIVA B -->
+                <article class="glass-card alt-detail-card">
+                    <div class="alt-detail-head">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span class="alt-letter" style="width:44px; height:44px; font-size:1.3rem;">B</span>
+                            <div>
+                                <div class="alt-author" style="color:#FBBF24;">Proposta Financeira</div>
+                                <h3 class="alt-detail-title">Precificação do Gargalo</h3>
+                            </div>
+                        </div>
+                        <span class="meta-chip" style="border-color:rgba(239,68,68,0.45); color:#FCA5A5;">Extras +40% a 50%</span>
+                    </div>
+
+                    <div class="alt-mechanism-box">
+                        <strong>Como funciona na prática:</strong>
+                        <ul>
+                            <li>Mantém o construtor <strong>"Monte o Seu"</strong> ativo no aplicativo.</li>
+                            <li>Aplica um reajuste expressivo de <strong>40% a 50%</strong> no preço dos ingredientes extras personalizados.</li>
+                            <li>Usa o preço elevado como <strong>barreira econômica</strong> para desestimular lanches com 10–15 itens.</li>
+                        </ul>
+                    </div>
+
+                    <div class="meter-block">
+                        <div class="meter-row">
+                            <div class="meter-labels"><span>Margem sobre Personalizados</span><span style="color:#FBBF24;">Alta</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:84%; background:#F59E0B;"></div></div>
+                        </div>
+                        <div class="meter-row">
+                            <div class="meter-labels"><span>Risco de Rejeição em Capanema</span><span style="color:#FCA5A5;">Crítico</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:92%; background:#EF4444;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="alt-pc-split">
+                        <div class="pc-box pro">
+                            <h5>✅ Prós</h5>
+                            Funciona como filtro natural para reduzir pedidos exagerados e aumenta a margem de lucro sobre quem aceitar pagar.
+                        </div>
+                        <div class="pc-box con">
+                            <h5>⚠️ Contras</h5>
+                            Forte risco de rejeição no mercado local de Capanema, gerando imagem de empresa <strong>elitista ou abusiva</strong>.
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CENA 09 — ALTERNATIVAS C E D EM DETALHE (GAMIFICAR VS. HÍBRIDA)
+    ===================================================================== -->
+    <section id="scene-9" class="scene">
+        <div class="scene-inner">
+            <div class="eyebrow reveal"><i class="fa-solid fa-magnifying-glass-chart"></i> Etapa 04B • Análise Detalhada (2/2)</div>
+            <h2 class="scene-title reveal d1">Alternativas <span class="accent-amber">C</span> e <span class="accent-green">D</span>: Gamificar ou Equilibrar?</h2>
+
+            <div class="alt-detail-grid reveal d1">
+                <!-- ALTERNATIVA C -->
+                <article class="glass-card alt-detail-card">
+                    <div class="alt-detail-head">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span class="alt-letter" style="width:44px; height:44px; font-size:1.3rem;">C</span>
+                            <div>
+                                <div class="alt-author" style="color:#FBBF24;">Proposta da Letícia (Marketing)</div>
+                                <h3 class="alt-detail-title">Gamificação da Espera</h3>
+                            </div>
+                        </div>
+                        <span class="meta-chip" style="border-color:rgba(245,158,11,0.45); color:#FDE68A;">Psicologia das Filas</span>
+                    </div>
+
+                    <div class="alt-mechanism-box">
+                        <strong>Como funciona na prática (personalização intacta):</strong>
+                        <ul>
+                            <li><strong>Bolão do Atraso:</strong> liberado automaticamente nos pedidos de gargalo — acertou hora e minuto exatos da senha no telão, ganha sobremesa.</li>
+                            <li><strong>Arcade MatchBurger (5 mini-games):</strong> <em>Salve a Chapa</em>, <em>Memória 4×6</em>, <em>Torre do Burger</em>, <em>Chapa Quente</em> e <em>Quiz (30 perguntas)</em> para entreter enquanto a cozinha trabalha.</li>
+                        </ul>
+                    </div>
+
+                    <div class="meter-block">
+                        <div class="meter-row">
+                            <div class="meter-labels"><span>Experiência &amp; Engajamento Digital</span><span style="color:#6EE7B7;">Máximo</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:95%; background:#10B981;"></div></div>
+                        </div>
+                        <div class="meter-row">
+                            <div class="meter-labels"><span>Redução do Tempo Real na Chapa</span><span style="color:#FCA5A5;">Nenhuma (45–55 min)</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:18%; background:#EF4444;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="alt-pc-split">
+                        <div class="pc-box pro">
+                            <h5>✅ Prós</h5>
+                            Preserva o diferencial criativo e o ticket médio, reduzindo a ansiedade da espera sem cortar o produto.
+                        </div>
+                        <div class="pc-box con">
+                            <h5>⚠️ Contras</h5>
+                            <strong>Não reduz o tempo real</strong> de preparo na chapa e mantém desgaste contínuo na equipe do Seu João.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ALTERNATIVA D -->
+                <article class="glass-card alt-detail-card highlight-d">
+                    <div class="alt-detail-head">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span class="alt-letter" style="width:44px; height:44px; font-size:1.3rem; background:rgba(16,185,129,0.22); color:#6EE7B7;">D</span>
+                            <div>
+                                <div class="alt-author" style="color:#6EE7B7;">Proposta de Consenso do Marcos (COO)</div>
+                                <h3 class="alt-detail-title">Solução Híbrida</h3>
+                            </div>
+                        </div>
+                        <span class="meta-chip" style="border-color:rgba(16,185,129,0.5); color:#6EE7B7;">Caminho Integrado</span>
+                    </div>
+
+                    <div class="alt-mechanism-box">
+                        <strong>Como funciona na prática (Operação + Experiência):</strong>
+                        <ul>
+                            <li>Mantém o <strong>"Monte o Seu"</strong> ativo, mas com <strong>limite máximo de extras nos horários de pico</strong>.</li>
+                            <li>Separa uma <strong>estação exclusiva para a Linha Rápida</strong> no Painel KDS (pedidos padrão não travam atrás dos customizados).</li>
+                            <li>Mantém o <strong>Arcade MatchBurger</strong> integrado ao acompanhamento semanal de KPIs de tempo e satisfação.</li>
+                        </ul>
+                    </div>
+
+                    <div class="meter-block">
+                        <div class="meter-row">
+                            <div class="meter-labels"><span>Equilíbrio Processo × Experiência</span><span style="color:#6EE7B7;">Alto</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:88%; background:#10B981;"></div></div>
+                        </div>
+                        <div class="meter-row">
+                            <div class="meter-labels"><span>Exigência de Gestão &amp; Disciplina</span><span style="color:#FBBF24;">Alta</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width:76%; background:#F59E0B;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="alt-pc-split">
+                        <div class="pc-box pro">
+                            <h5>✅ Prós</h5>
+                            Reduz o Lead Time nos horários de pico sem eliminar o diferencial da marca e alivia a sobrecarga da cozinha.
+                        </div>
+                        <div class="pc-box con">
+                            <h5>⚠️ Contras</h5>
+                            Exige maior disciplina de gestão, reorganização rápida da rotina da cozinha e comunicação clara sobre o limite de itens.
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CENA 10 — ETAPA 5A: VIVÊNCIA PRÁTICA DO ARCADE MATCHBURGER (ANTES DE VOTAR!)
+    ===================================================================== -->
+    <section id="scene-10" class="scene">
+        <div class="scene-inner">
             <div class="eyebrow green reveal"><i class="fa-solid fa-gamepad"></i> Etapa 05A • Teste Prático da Alternativa C</div>
-            <h2 class="scene-title reveal d1">Testem o <span class="accent-amber">Arcade MatchBurger</span> e decidam!</h2>
+            <h2 class="scene-title reveal d1">Antes de decidir: <span class="accent-amber">testem a gamificação</span> na prática!</h2>
 
             <div class="arcade-scene-grid">
-                <!-- PAINEL DE LIBERAÇÃO DO ARCADE -->
                 <div id="arcade-panel" class="glass-card arcade-panel reveal d2">
                     <div class="arcade-status-banner">
                         <div id="arcade-live-status">
-                            <strong style="color:#FCA5A5;">🔴 AGUARDANDO LIBERAÇÃO</strong>
-                            <span style="display:block; font-size:0.74rem; color:#CBD5E1;">Clique ao lado no momento da Etapa 5</span>
+                            <strong style="color:#FCA5A5;">🔴 AGUARDANDO SINAL DA EQUIPE</strong>
+                            <span style="display:block; font-size:0.78rem; color:#CBD5E1;">Clique ao lado para dar o sinal verde no telão</span>
                         </div>
-                        <button type="button" id="btn-unlock-arcade" class="btn-amber" style="padding:10px 15px; font-size:0.8rem;" onclick="toggleArcadeUnlock()">
+                        <button type="button" id="btn-unlock-arcade" class="btn-amber" style="padding:10px 16px; font-size:0.82rem;" onclick="toggleArcadeUnlock()">
                             <i class="fa-solid fa-gamepad"></i> Liberar Arcade Agora
                         </button>
                     </div>
 
-                    <p style="font-size:0.82rem; color:#CBD5E1; margin-bottom:10px;">
-                        Na tela do seu pedido confirmado: <strong>Bolão do Atraso</strong> + <strong>5 Mini-Games</strong> em teste:
+                    <p style="font-size:0.86rem; color:#CBD5E1; margin-bottom:10px; line-height:1.45;">
+                        Aí na tela do seu pedido confirmado no celular, experimente agora o <strong>Bolão do Atraso</strong> e os <strong>5 Mini-Games</strong> do Arcade MatchBurger:
                     </p>
 
                     <div class="games-mini-list">
-                        <div class="game-pill"><span class="ico">🍳</span><div>Salve a Chapa<div style="font-size:0.68rem;color:#94A3B8;">Reflexo • 30s</div></div></div>
-                        <div class="game-pill"><span class="ico">🧠</span><div>Memória 4×6<div style="font-size:0.68rem;color:#94A3B8;">12 pares</div></div></div>
-                        <div class="game-pill"><span class="ico">🍔</span><div>Torre do Burger<div style="font-size:0.68rem;color:#94A3B8;">Precisão</div></div></div>
-                        <div class="game-pill"><span class="ico">🔥</span><div>Chapa Quente<div style="font-size:0.68rem;color:#94A3B8;">Agilidade • 30s</div></div></div>
+                        <div class="game-pill"><span class="ico">🍳</span><div>Salve a Chapa<div style="font-size:0.7rem;color:#94A3B8;">Reflexo • 30s</div></div></div>
+                        <div class="game-pill"><span class="ico">🧠</span><div>Memória 4×6<div style="font-size:0.7rem;color:#94A3B8;">24 cartas / 12 pares</div></div></div>
+                        <div class="game-pill"><span class="ico">🍔</span><div>Torre do Burger<div style="font-size:0.7rem;color:#94A3B8;">Precisão</div></div></div>
+                        <div class="game-pill"><span class="ico">🔥</span><div>Chapa Quente<div style="font-size:0.7rem;color:#94A3B8;">Agilidade • 30s</div></div></div>
                         <div class="game-pill full"><span class="ico">❓</span><div><strong>Quiz da MatchBurger</strong> — 30 perguntas sobre gastronomia, gestão e cultura paraense</div></div>
                     </div>
                 </div>
 
-                <!-- PERGUNTA DECISÓRIA FINAL -->
                 <div class="decision-box reveal d3">
-                    <div class="eyebrow" style="margin-bottom:6px;"><i class="fa-solid fa-scale-balanced"></i> Pergunta Decisória Final</div>
-                    <p class="decision-quote">
-                        "Na cadeira da Diretoria hoje: qual das quatro alternativas — ou combinação negociada — você escolheria para <span style="color:#FBBF24;">salvar a operação sem matar o Marketing de Experiência</span>, e como acompanharia esse acordo na prática?"
+                    <div class="eyebrow" style="margin-bottom:8px;"><i class="fa-solid fa-brain"></i> Reflexão Durante o Teste</div>
+                    <p class="decision-quote" style="font-size:clamp(1.2rem,2vw,1.65rem);">
+                        "Enquanto você joga no celular: esses mini-games seriam <span style="color:#FBBF24;">suficientes para segurar sua fome por 45 a 55 minutos</span> no salão, ou só funcionam combinados com mudanças reais na cozinha?"
                     </p>
-                    <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
-                        <button type="button" class="btn-ghost" onclick="navPrev()">
-                            <i class="fa-solid fa-gavel"></i> Voltar ao Modo Debate (Cena 07)
+                    <p style="font-size:0.86rem; color:#CBD5E1; margin-top:16px; line-height:1.5;">
+                        Depois de testar os jogos, vamos avançar para a <strong>Votação Oficial do Conselho ao Vivo</strong> — direto do seu celular para o telão!
+                    </p>
+                    <div style="margin-top:20px;">
+                        <button type="button" class="btn-primary" onclick="navNext()">
+                            Ir para a Votação ao Vivo <i class="fa-solid fa-check-to-slot"></i>
                         </button>
                     </div>
                 </div>
@@ -692,67 +790,229 @@
     </section>
 
     <!-- =====================================================================
-         CENA 09 — FECHAMENTO TEÓRICO & QUESTÕES (REFERÊNCIAS NO MODAL ABNT!)
+         CENA 11 — ETAPA 5B: PERGUNTA DECISÓRIA & VOTAÇÃO AO VIVO PELO CELULAR!
     ===================================================================== -->
-    <section id="scene-9" class="scene">
+    <section id="scene-11" class="scene">
         <div class="scene-inner">
-            <div class="eyebrow reveal"><i class="fa-solid fa-graduation-cap"></i> Etapa 05B • Fechamento Teórico &amp; Debate</div>
-            <h2 class="scene-title reveal d1">O que a <span class="accent-amber">teoria</span> explica sobre a MatchBurger.</h2>
-
-            <!-- 3 PILARES TEÓRICOS ENXUTOS -->
-            <div class="theory-3col reveal d1">
-                <div class="glass-card theory-card">
-                    <span class="pillar-badge">Pilar 01</span>
-                    <h4>Padronização vs. Customização</h4>
-                    <p>Eficiência exige processos previsíveis. Hiper-personalizar sem travas gera o mesmo gargalo do <em>Create Your Taste</em> no McDonald's.</p>
-                    <div class="theory-authors">Yue &amp; Lencastre (2020) • Badal (2017)</div>
+            <div class="kds-header-row reveal" style="margin-bottom:12px;">
+                <div>
+                    <div class="eyebrow green"><i class="fa-solid fa-check-to-slot"></i> Etapa 05B • Conselho da MatchBurger ao Vivo</div>
+                    <h2 class="scene-title">Decisão Final: <span class="accent-amber">Votem pelo celular</span>!</h2>
                 </div>
-
-                <div class="glass-card theory-card">
-                    <span class="pillar-badge">Pilar 02</span>
-                    <h4>Canais Digitais &amp; Teoria das Filas</h4>
-                    <p>App próprio sem integração na cozinha satura a fila no pico. Esperas &gt; 30 min e preços abruptos corroem a fidelização.</p>
-                    <div class="theory-authors">Silva et al. (2020) • Lima &amp; Brito (2021) • Vasconcellos et al. (2026) • Lyra et al. (2018)</div>
-                </div>
-
-                <div class="glass-card theory-card">
-                    <span class="pillar-badge">Pilar 03</span>
-                    <h4>Redesenho da Espera &amp; Gamificação</h4>
-                    <p>Entretenimento reduz a ansiedade percebida na fila, mas não substitui ajustes reais na capacidade produtiva da cozinha.</p>
-                    <div class="theory-authors">Pedrosa (2015) • Franke &amp; Berté (2025)</div>
+                <div class="kds-toolbar">
+                    <button type="button" class="btn-amber" style="padding:9px 15px; font-size:0.8rem;" onclick="fetchLiveVotes()">
+                        <i class="fa-solid fa-rotate"></i> Atualizar Votos
+                    </button>
+                    <button type="button" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem;" onclick="toggleVotesAutoRefresh(this)">
+                        <i class="fa-solid fa-satellite-dish"></i> Tempo Real 5s: OFF
+                    </button>
+                    <button type="button" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem;" onclick="toggleVotesToday(this)">
+                        <i class="fa-solid fa-calendar-day"></i> Só Hoje: OFF
+                    </button>
+                    <button type="button" class="btn-ghost" style="padding:8px 13px; font-size:0.76rem;" onclick="resetManualVotes()">
+                        <i class="fa-solid fa-eraser"></i> Zerar Manuais
+                    </button>
                 </div>
             </div>
 
-            <!-- 4 QUESTÕES PARA DISCUSSÃO (CLICÁVEIS PARA DESTACAR NO PROJETOR) -->
-            <div class="discussion-section reveal d2">
-                <div class="discussion-header">
-                    <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800;">
-                        <i class="fa-solid fa-comments text-amber-400" style="color:#FBBF24; margin-right:8px;"></i>
-                        Questões para Discussão em Sala <span style="font-size:0.74rem; color:#94A3B8; font-weight:600;">(clique em uma para destacar)</span>
-                    </h3>
+            <!-- PERGUNTA DECISÓRIA FINAL -->
+            <div class="live-vote-top-question reveal d1">
+                <span style="font-size:0.7rem; font-weight:900; color:#FBBF24; text-transform:uppercase; letter-spacing:0.14em;">Pergunta Decisória Final</span>
+                <p style="font-family:var(--font-display); font-size:clamp(1.02rem,1.5vw,1.25rem); font-weight:800; color:#FFF; margin-top:4px; line-height:1.35;">
+                    "Na cadeira da Diretoria hoje: qual das quatro alternativas — ou combinação negociada — você escolheria para salvar a operação sem matar o Marketing de Experiência, e como acompanharia esse acordo na prática?"
+                </p>
+            </div>
+
+            <!-- PLACAR AO VIVO + FEED DE VOTANTES -->
+            <div class="live-vote-grid reveal d2">
+                <div class="glass-card vote-bars-panel">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.78rem; font-weight:800; color:#94A3B8;" id="votes-sync-label">Conectado ao vivo</span>
+                        <span id="live-votes-total" class="meta-chip" style="color:#6EE7B7; border-color:rgba(16,185,129,0.45);">0 votos</span>
+                    </div>
+
+                    <!-- ROW A -->
+                    <div id="lv-row-A" class="live-alt-row">
+                        <div class="winner-ribbon">👑 Decisão da Turma</div>
+                        <div class="live-alt-head">
+                            <div>
+                                <strong style="color:#FFF; font-size:0.95rem;"><span style="color:#FBBF24; margin-right:6px;">A</span> Padronização Total</strong>
+                                <span style="font-size:0.74rem; color:#94A3B8; margin-left:6px;">(Seu João)</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <button type="button" class="vote-btn" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('A', -1)">−</button>
+                                <strong id="lv-count-A" style="font-family:var(--font-display); font-size:1.15rem; min-width:20px; text-align:center;">0</strong>
+                                <button type="button" class="vote-btn plus" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('A', 1)">+</button>
+                                <strong id="lv-pct-A" style="min-width:40px; text-align:right; color:#94A3B8; font-size:0.88rem;">0%</strong>
+                                <button type="button" class="btn-crown" onclick="crownLiveAlt('A')" title="Marcar como decisão final">👑</button>
+                            </div>
+                        </div>
+                        <div class="live-bar-track"><div id="lv-bar-A" class="live-bar-fill" style="background:#94A3B8;"></div></div>
+                    </div>
+
+                    <!-- ROW B -->
+                    <div id="lv-row-B" class="live-alt-row">
+                        <div class="winner-ribbon">👑 Decisão da Turma</div>
+                        <div class="live-alt-head">
+                            <div>
+                                <strong style="color:#FFF; font-size:0.95rem;"><span style="color:#FBBF24; margin-right:6px;">B</span> Precificação do Gargalo</strong>
+                                <span style="font-size:0.74rem; color:#94A3B8; margin-left:6px;">(+40% a 50%)</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <button type="button" class="vote-btn" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('B', -1)">−</button>
+                                <strong id="lv-count-B" style="font-family:var(--font-display); font-size:1.15rem; min-width:20px; text-align:center;">0</strong>
+                                <button type="button" class="vote-btn plus" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('B', 1)">+</button>
+                                <strong id="lv-pct-B" style="min-width:40px; text-align:right; color:#FCA5A5; font-size:0.88rem;">0%</strong>
+                                <button type="button" class="btn-crown" onclick="crownLiveAlt('B')" title="Marcar como decisão final">👑</button>
+                            </div>
+                        </div>
+                        <div class="live-bar-track"><div id="lv-bar-B" class="live-bar-fill" style="background:#EF4444;"></div></div>
+                    </div>
+
+                    <!-- ROW C -->
+                    <div id="lv-row-C" class="live-alt-row">
+                        <div class="winner-ribbon">👑 Decisão da Turma</div>
+                        <div class="live-alt-head">
+                            <div>
+                                <strong style="color:#FFF; font-size:0.95rem;"><span style="color:#FBBF24; margin-right:6px;">C</span> Gamificação da Espera</strong>
+                                <span style="font-size:0.74rem; color:#94A3B8; margin-left:6px;">(Letícia)</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <button type="button" class="vote-btn" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('C', -1)">−</button>
+                                <strong id="lv-count-C" style="font-family:var(--font-display); font-size:1.15rem; min-width:20px; text-align:center;">0</strong>
+                                <button type="button" class="vote-btn plus" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('C', 1)">+</button>
+                                <strong id="lv-pct-C" style="min-width:40px; text-align:right; color:#FBBF24; font-size:0.88rem;">0%</strong>
+                                <button type="button" class="btn-crown" onclick="crownLiveAlt('C')" title="Marcar como decisão final">👑</button>
+                            </div>
+                        </div>
+                        <div class="live-bar-track"><div id="lv-bar-C" class="live-bar-fill" style="background:#F59E0B;"></div></div>
+                    </div>
+
+                    <!-- ROW D -->
+                    <div id="lv-row-D" class="live-alt-row">
+                        <div class="winner-ribbon">👑 Decisão da Turma</div>
+                        <div class="live-alt-head">
+                            <div>
+                                <strong style="color:#FFF; font-size:0.95rem;"><span style="color:#6EE7B7; margin-right:6px;">D</span> Solução Híbrida</strong>
+                                <span style="font-size:0.74rem; color:#94A3B8; margin-left:6px;">(Consenso Marcos)</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <button type="button" class="vote-btn" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('D', -1)">−</button>
+                                <strong id="lv-count-D" style="font-family:var(--font-display); font-size:1.15rem; min-width:20px; text-align:center;">0</strong>
+                                <button type="button" class="vote-btn plus" style="width:26px;height:26px;font-size:0.85rem;" onclick="adjustManualVote('D', 1)">+</button>
+                                <strong id="lv-pct-D" style="min-width:40px; text-align:right; color:#6EE7B7; font-size:0.88rem;">0%</strong>
+                                <button type="button" class="btn-crown" onclick="crownLiveAlt('D')" title="Marcar como decisão final">👑</button>
+                            </div>
+                        </div>
+                        <div class="live-bar-track"><div id="lv-bar-D" class="live-bar-fill" style="background:linear-gradient(90deg, #10B981, #34D399);"></div></div>
+                    </div>
                 </div>
 
+                <!-- FEED DE VOTOS EM TEMPO REAL -->
+                <div class="glass-card vote-feed-panel">
+                    <div>
+                        <span style="font-size:0.7rem; font-weight:900; color:#6EE7B7; text-transform:uppercase; letter-spacing:0.12em;">📱 Direto do Celular da Turma</span>
+                        <h4 style="font-family:var(--font-display); font-size:1.08rem; font-weight:800; margin-top:2px;">Últimos Votos Registrados</h4>
+                    </div>
+                    <div id="voter-feed-list" class="voter-feed-list"></div>
+                    <p style="margin-top:auto; font-size:0.72rem; color:#94A3B8; line-height:1.4; border-top:1px solid rgba(148,163,184,0.14); padding-top:10px;">
+                        💡 No celular, role abaixo do <strong>Arcade MatchBurger</strong> e toque em <strong>A, B, C ou D</strong>. Cada aluno tem 1 voto único (pode trocar durante o debate).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CENA 12 — FECHAMENTO TEÓRICO EM 3 ABAS + MODAIS (OBJETIVOS & ABNT)
+    ===================================================================== -->
+    <section id="scene-12" class="scene">
+        <div class="scene-inner">
+            <div class="eyebrow reveal"><i class="fa-solid fa-graduation-cap"></i> Etapa 05C • Fechamento Teórico &amp; Notas de Ensino</div>
+            <h2 class="scene-title reveal d1">O que a <span class="accent-amber">teoria</span> explica sobre a MatchBurger.</h2>
+
+            <!-- 3 ABAS LIMPAS (ZERO POLUIÇÃO NO PROJETOR) -->
+            <div class="closing-tabs reveal d1">
+                <button type="button" class="closing-tab-btn active" onclick="switchClosingTab('tab-pilares', this)">1. Os 3 Pilares Teóricos</button>
+                <button type="button" class="closing-tab-btn" onclick="switchClosingTab('tab-veredito', this)">2. Veredito da Teoria sobre A, B, C e D</button>
+                <button type="button" class="closing-tab-btn" onclick="switchClosingTab('tab-questoes', this)">3. Questões para Discussão</button>
+            </div>
+
+            <!-- ABA 1: 3 PILARES TEÓRICOS -->
+            <div id="tab-pilares" class="closing-tab-pane active reveal d2">
+                <div class="theory-3col" style="margin-top:0;">
+                    <div class="glass-card theory-card">
+                        <span class="pillar-badge">3.1 • Operações vs. Experiência</span>
+                        <h4>Padronização vs. Customização em Massa</h4>
+                        <p>Grandes redes sustentam rapidez em processos previsíveis. Ao testar personalização extrema (<em>Create Your Taste</em>), até o McDonald's sofreu com complexidade no pico — enquanto a In-N-Out prospera com cardápio enxuto.</p>
+                        <div class="theory-authors">Yue &amp; Lencastre (2020) • Badal (2017)</div>
+                    </div>
+
+                    <div class="glass-card theory-card">
+                        <span class="pillar-badge">3.2 • Fluxo &amp; Capacidade</span>
+                        <h4>Canais Digitais, Gargalos &amp; Teoria das Filas</h4>
+                        <p>Modernizar o app sem integrar a retaguarda desorganiza a cozinha. Quando a chegada supera a capacidade, a fila satura; esperas &gt; 30 min e preços abruptos geram desistências e críticas públicas.</p>
+                        <div class="theory-authors">Silva et al. (2020) • Lima &amp; Brito (2021) • Vasconcellos et al. (2026) • Lyra et al. (2018)</div>
+                    </div>
+
+                    <div class="glass-card theory-card">
+                        <span class="pillar-badge">3.3 • Comportamento na Fila</span>
+                        <h4>Redesenho da Espera &amp; Gamificação</h4>
+                        <p>Ambientes interativos e mecânicas de jogo ocupam a mente e reduzem a ansiedade da espera, mas não substituem correções estruturais na produção nem aliviam sobrecarga física sem monitoramento.</p>
+                        <div class="theory-authors">Pedrosa (2015) • Franke &amp; Berté (2025)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: SÍNTESE COMPARATIVA DAS ALTERNATIVAS À LUZ DA TEORIA -->
+            <div id="tab-veredito" class="closing-tab-pane">
+                <div class="verdict-grid">
+                    <div class="glass-card verdict-card">
+                        <span class="pillar-badge">Alternativa A • Padronização Total</span>
+                        <h4>Elimina o gargalo na raiz — mas perde o diferencial</h4>
+                        <p>Restabelece o Lead Time de 10–15 min via padronização operacional (<strong>Yue &amp; Lencastre, 2020; Badal, 2017</strong>), mas sacrifica a experiência e tende a derrubar o ticket médio.</p>
+                    </div>
+                    <div class="glass-card verdict-card">
+                        <span class="pillar-badge" style="color:#FCA5A5;">Alternativa B • Precificação do Gargalo</span>
+                        <h4>Protege a margem — mas ameaça a fidelização</h4>
+                        <p>Usa o preço como filtro de demanda, porém consumidores apresentam alta sensibilidade a reajustes abruptos percebidos como abusivos (<strong>Lyra et al., 2018</strong>).</p>
+                    </div>
+                    <div class="glass-card verdict-card">
+                        <span class="pillar-badge">Alternativa C • Gamificação da Espera</span>
+                        <h4>Alivia a percepção — mas não resolve a chapa</h4>
+                        <p>Engaja e reduz ansiedade na fila (<strong>Pedrosa, 2015; Franke &amp; Berté, 2025</strong>), porém não corrige o desequilíbrio entre demanda e capacidade na cozinha (<strong>Vasconcellos et al., 2026; Silva et al., 2020</strong>).</p>
+                    </div>
+                    <div class="glass-card verdict-card" style="border-color:rgba(16,185,129,0.5); background:rgba(16,185,129,0.08);">
+                        <span class="pillar-badge" style="color:#6EE7B7;">Alternativa D • Solução Híbrida (Caminho Integrado)</span>
+                        <h4>Integra disciplina operacional, dados e experiência</h4>
+                        <p>Combina trava de adicionais no pico e estação Linha Rápida no KDS (<strong>Lima &amp; Brito, 2021</strong>) com Arcade monitorado por indicadores de tempo e satisfação (<strong>Vasconcellos et al., 2026; Franke &amp; Berté, 2025</strong>).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 3: 4 QUESTÕES PARA DISCUSSÃO -->
+            <div id="tab-questoes" class="closing-tab-pane">
                 <div class="questions-grid">
                     <div class="glass-card q-card" onclick="focusQuestion(this)">
                         <div class="q-num">1</div>
-                        <p>Até que ponto o Marketing de Experiência se sustenta quando a cozinha não acompanha a promessa do app?</p>
+                        <p>Até que ponto o Marketing de Experiência se sustenta quando a operação (cozinha e tempo de preparo) não acompanha a promessa entregue no aplicativo?</p>
                     </div>
                     <div class="glass-card q-card" onclick="focusQuestion(this)">
                         <div class="q-num">2</div>
-                        <p>Qual foi o impacto prático dos 51 ingredientes sobre a fila e os alertas vermelhos vistos ao vivo no KDS?</p>
+                        <p>Qual foi o impacto prático da hiper-personalização (51 ingredientes) sobre a fila e os alertas de gargalo observados ao vivo no Painel KDS?</p>
                     </div>
                     <div class="glass-card q-card" onclick="focusQuestion(this)">
                         <div class="q-num">3</div>
-                        <p>Após testar o Arcade, a gamificação basta por 45–55 min com fome ou precisa de solução híbrida na chapa?</p>
+                        <p>Após testar os mini-games do Arcade MatchBurger, a gamificação da espera seria suficiente por 45 a 55 minutos com fome, ou funciona melhor numa solução híbrida?</p>
                     </div>
                     <div class="glass-card q-card" onclick="focusQuestion(this)">
                         <div class="q-num">4</div>
-                        <p>Quais indicadores Marcos (COO) deve monitorar nas semanas seguintes para equilibrar Marketing e Cozinha?</p>
+                        <p>Quais indicadores Marcos (COO) deveria acompanhar nas semanas seguintes para avaliar se a decisão escolhida equilibrou Letícia (Marketing) e Seu João (Cozinha)?</p>
                     </div>
                 </div>
             </div>
 
-            <!-- RODAPÉ LIMPO + BOTÃO MODAL DE REFERÊNCIAS ABNT -->
+            <!-- RODAPÉ COM MODAIS: OBJETIVOS EDUCACIONAIS + REFERÊNCIAS ABNT -->
             <div class="scene9-footer reveal d3">
                 <div style="display:flex; align-items:center; gap:12px;">
                     <img src="./assets/logo.png" alt="Logo" style="width:36px; height:36px; border-radius:50%;">
@@ -763,11 +1023,11 @@
                 </div>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="btn-ghost" onclick="openModal('objetivos-modal')">
+                        <i class="fa-solid fa-bullseye" style="color:#6EE7B7;"></i> Objetivos Educacionais
+                    </button>
                     <button type="button" class="btn-amber" onclick="openModal('refs-modal')">
                         <i class="fa-solid fa-book-open"></i> Ver Referências (ABNT)
-                    </button>
-                    <button type="button" class="btn-ghost" onclick="navPrev(); navPrev();">
-                        <i class="fa-solid fa-gavel"></i> Voltar ao Debate
                     </button>
                 </div>
             </div>
@@ -776,13 +1036,11 @@
 
 </main>
 
-<!-- =========================================================================
-     DOCK FLUTUANTE MINIMALISTA NA BASE (SEM BARRA DE PROGRESSO NO TOPO!)
-========================================================================= -->
+<!-- DOCK FLUTUANTE NA BASE (12 CENAS — SEM BARRA DE PROGRESSO NO TOPO!) -->
 <nav class="deck-dock" aria-label="Navegação da apresentação">
     <button type="button" class="dock-btn" onclick="navPrev()" title="Cena anterior (←)"><i class="fa-solid fa-chevron-left"></i></button>
-    <div class="dock-counter" onclick="openModal('scene-menu-modal')" title="Abrir índice das 9 cenas">
-        <span id="dock-current-num">01</span> / 09 • <small id="dock-scene-label" style="color:#94A3B8; font-weight:700;">Capa Interativa</small>
+    <div class="dock-counter" onclick="openModal('scene-menu-modal')" title="Abrir índice das 12 cenas">
+        <span id="dock-current-num">01</span> / 12 • <small id="dock-scene-label" style="color:#94A3B8; font-weight:700;">Capa Interativa</small>
     </div>
     <div id="dock-dots" class="dock-dots"></div>
     <button type="button" class="dock-btn" onclick="navNext()" title="Próxima cena (→)"><i class="fa-solid fa-chevron-right"></i></button>
@@ -790,9 +1048,24 @@
     <button type="button" class="dock-btn" onclick="toggleFullscreen()" title="Tela cheia (F)"><i class="fa-solid fa-expand"></i></button>
 </nav>
 
-<!-- =========================================================================
-     MODAL: REFERÊNCIAS BIBLIOGRÁFICAS (ABNT)
-========================================================================= -->
+<!-- MODAL: OBJETIVOS EDUCACIONAIS (NOTAS DE ENSINO) -->
+<div id="objetivos-modal" class="modal-backdrop">
+    <div class="modal-panel" style="max-width:740px;">
+        <div class="modal-head">
+            <h3><i class="fa-solid fa-bullseye" style="color:#6EE7B7; margin-right:10px;"></i>Objetivos Educacionais do Caso</h3>
+            <button type="button" class="dock-btn" onclick="closeModal('objetivos-modal')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <p style="font-size:0.86rem; color:#94A3B8;">Ao final da aplicação e da discussão do caso MatchBurger, espera-se que os discentes sejam capazes de:</p>
+            <div class="ref-item"><strong style="color:#FBBF24;">1.</strong> Compreender o paradoxo entre <strong>Marketing de Experiência / Customização em Massa</strong> e <strong>Eficiência Operacional / Padronização</strong> no setor de serviços;</div>
+            <div class="ref-item"><strong style="color:#FBBF24;">2.</strong> Analisar, a partir de dados gerados em tempo real no <strong>Painel KDS</strong>, como a hiper-personalização impacta o <strong>Lead Time</strong> e a formação de gargalos na cozinha;</div>
+            <div class="ref-item"><strong style="color:#FBBF24;">3.</strong> Exercitar a <strong>tomada de decisão estratégica</strong> diante de conflitos interdepartamentais (Marketing versus Operações);</div>
+            <div class="ref-item"><strong style="color:#FBBF24;">4.</strong> Avaliar criticamente o uso da <strong>gamificação</strong> como ferramenta de gestão da percepção do tempo de espera, ponderando benefícios comerciais e limitações operacionais.</div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: REFERÊNCIAS BIBLIOGRÁFICAS (ABNT) -->
 <div id="refs-modal" class="modal-backdrop">
     <div class="modal-panel">
         <div class="modal-head">
@@ -812,17 +1085,17 @@
     </div>
 </div>
 
-<!-- MODAL: ÍNDICE RÁPIDO DAS 9 CENAS -->
+<!-- MODAL: ÍNDICE RÁPIDO DAS 12 CENAS -->
 <div id="scene-menu-modal" class="modal-backdrop">
-    <div class="modal-panel" style="max-width:720px;">
+    <div class="modal-panel" style="max-width:780px;">
         <div class="modal-head">
-            <h3><i class="fa-solid fa-layer-group" style="color:#FBBF24; margin-right:10px;"></i>Ir para Cena</h3>
+            <h3><i class="fa-solid fa-layer-group" style="color:#FBBF24; margin-right:10px;"></i>Ir para Cena (12 Telas)</h3>
             <button type="button" class="dock-btn" onclick="closeModal('scene-menu-modal')"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body">
             <div id="scene-jump-grid" class="scene-jump-grid"></div>
             <p style="font-size:0.74rem; color:#94A3B8; text-align:center;">
-                Atalhos do teclado: <strong>← →</strong> ou <strong>Espaço</strong> navegam • <strong>1–9</strong> pula direto • <strong>F</strong> tela cheia
+                Atalhos do teclado: <strong>← →</strong> ou <strong>Espaço</strong> navegam • <strong>F</strong> tela cheia • <strong>Esc</strong> fecha modais
             </p>
         </div>
     </div>

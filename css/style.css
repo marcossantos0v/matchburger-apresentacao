@@ -1592,20 +1592,308 @@ body {
 }
 
 /* ============================================================================
+   UPGRADES 12 CENAS: 7 ETAPAS, CONTRASTE KDS, DILEMA, ALTERNATIVAS 2x2,
+   VOTAÇÃO AO VIVO PELO CELULAR E FECHAMENTO EM ABAS
+   ============================================================================ */
+.stages-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+.stage-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #FDE68A;
+}
+
+.kds-contrast-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.contrast-pill {
+    padding: 11px 16px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+.contrast-pill.green {
+    background: rgba(6, 78, 59, 0.4);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #D1FAE5;
+}
+.contrast-pill.red {
+    background: rgba(127, 29, 29, 0.45);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #FEE2E2;
+}
+
+/* CENA 07 — INTRODUÇÃO AO DILEMA */
+.dilemma-banner {
+    margin-top: 22px;
+    padding: 28px 32px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(15, 23, 42, 0.92) 48%, rgba(245, 158, 11, 0.16));
+    border: 1.5px solid rgba(245, 158, 11, 0.38);
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 24px;
+    align-items: center;
+}
+.dilemma-paths-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+}
+.path-preview-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.path-preview-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 800;
+}
+.path-preview-card p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+/* CENAS 08 E 09 — ALTERNATIVAS BEM DETALHADAS (2 GRANDES COLUNAS POR CENA) */
+.alt-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 22px;
+    align-items: stretch;
+}
+.alt-detail-card {
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border: 1.5px solid var(--border-subtle);
+}
+.alt-detail-card.highlight-d {
+    border-color: rgba(16, 185, 129, 0.5);
+    background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(15, 23, 42, 0.9));
+}
+.alt-detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.alt-detail-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    font-weight: 900;
+    line-height: 1.1;
+}
+.alt-mechanism-box {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #E2E8F0;
+}
+.alt-mechanism-box ul {
+    margin: 8px 0 0 18px;
+    display: grid;
+    gap: 5px;
+}
+.alt-pc-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: auto;
+}
+.pc-box {
+    border-radius: 15px;
+    padding: 13px 15px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+.pc-box.pro {
+    background: rgba(6, 78, 59, 0.34);
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    color: #D1FAE5;
+}
+.pc-box.con {
+    background: rgba(127, 29, 29, 0.34);
+    border: 1px solid rgba(239, 68, 68, 0.42);
+    color: #FEE2E2;
+}
+.pc-box h5 {
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+}
+
+/* CENA 11 — VOTAÇÃO AO VIVO CELULAR -> TELÃO */
+.live-vote-top-question {
+    padding: 18px 24px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.9));
+    border: 1.5px solid rgba(245, 158, 11, 0.42);
+    margin-bottom: 16px;
+}
+.live-vote-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.75fr;
+    gap: 18px;
+    align-items: stretch;
+}
+.vote-bars-panel {
+    padding: 20px;
+    display: grid;
+    gap: 12px;
+}
+.live-alt-row {
+    background: rgba(15, 23, 42, 0.82);
+    border: 1.5px solid rgba(148, 163, 184, 0.16);
+    border-radius: 16px;
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.live-alt-row.winner-alt {
+    border-color: #FBBF24;
+    box-shadow: 0 0 24px rgba(245, 158, 11, 0.28);
+}
+.live-alt-row .winner-ribbon {
+    top: -10px;
+    right: 12px;
+}
+.live-alt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.live-bar-track {
+    height: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.live-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vote-feed-panel {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.voter-feed-list {
+    display: grid;
+    gap: 8px;
+    max-height: 270px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+.voter-chip {
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 12px;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+}
+
+/* CENA 12 — FECHAMENTO EM 3 ABAS LIMPAS */
+.closing-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 16px;
+}
+.closing-tab-btn {
+    padding: 10px 18px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #CBD5E1;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.closing-tab-btn.active {
+    background: linear-gradient(135deg, var(--amber-light), #D97706);
+    border-color: var(--amber);
+    color: #0F172A;
+}
+.closing-tab-pane { display: none; }
+.closing-tab-pane.active { display: block; animation: fadeIn 0.28s ease; }
+
+.verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+.verdict-card {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.verdict-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+.verdict-card p {
+    font-size: 0.84rem;
+    color: #CBD5E1;
+    line-height: 1.48;
+}
+
+/* ============================================================================
    RESPONSIVIDADE
    ============================================================================ */
 @media (max-width: 1080px) {
-    .hero-grid, .immersion-grid, .ecosystem-grid, .qr-layout, .arcade-scene-grid {
+    .hero-grid, .immersion-grid, .ecosystem-grid, .qr-layout, .arcade-scene-grid,
+    .dilemma-banner, .alt-detail-grid, .live-vote-grid {
         grid-template-columns: 1fr;
     }
-    .alt-grid { grid-template-columns: repeat(2, 1fr); }
+    .alt-grid, .dilemma-paths-grid, .verdict-grid { grid-template-columns: repeat(2, 1fr); }
     .characters-grid, .theory-3col { grid-template-columns: 1fr; }
-    .consequences-strip, .kds-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .consequences-strip, .kds-kpi-grid, .kds-contrast-bar, .alt-pc-split { grid-template-columns: 1fr; }
     .burger-3d-rig { width: 320px; height: 350px; }
     .hero-layer { width: 270px; }
     .layer-callout { display: none; }
 }
 @media (max-width: 680px) {
-    .alt-grid, .pillars-2x2, .questions-grid, .scene-jump-grid { grid-template-columns: 1fr; }
+    .alt-grid, .dilemma-paths-grid, .verdict-grid, .pillars-2x2, .questions-grid, .scene-jump-grid { grid-template-columns: 1fr; }
     .dock-dots { display: none; }
 }

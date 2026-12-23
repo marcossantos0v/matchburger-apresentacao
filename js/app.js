@@ -1,13 +1,13 @@
 /* ============================================================================
-   APP.JS — CONTROLADOR DA APRESENTAÇÃO INTERATIVA MATCHBURGER
+   APP.JS — CONTROLADOR DA APRESENTAÇÃO INTERATIVA MATCHBURGER (12 CENAS)
    Recursos:
-     - Navegação híbrida (Setas ← → ↑ ↓, Espaço, Teclas 1–9, F Tela Cheia, Scroll)
-     - Galeria Cinema + Lightbox (Cena 2)
-     - Contador animado 51 -> 907.200 -> 211+ trilhões + Mini-Construtor (Cena 3)
-     - Painel KDS Widescreen ao vivo conectado ao Google Sheets + Modo Simulado (Cena 5)
-     - Modo Debate com votação ao vivo + coroa de decisão nas Alternativas A–D (Cena 7)
-     - Liberação dramática do Arcade MatchBurger (Cena 8)
-     - Foco clicável nas Questões + Modal de Referências ABNT (Cena 9)
+     - Navegação híbrida (Setas ← →, Espaço, F Tela Cheia, Menu das 12 cenas, Scroll)
+     - Galeria Cinema + Lightbox (Cena 02)
+     - Contador animado 51 -> 907.200 -> 211.106.232.532.992 + Mini-Chapa (Cena 03)
+     - Painel KDS Widescreen ao vivo (ignora linhas [VOTO] + filtro Só Hoje + Modo Simulado) (Cena 05)
+     - Liberação do Arcade MatchBurger (Cena 10)
+     - Votação do Conselho AO VIVO (Celular -> Google Sheets -> Telão!) + backup manual (Cena 11)
+     - Fechamento em 3 Abas + Modais de Objetivos Educacionais e Referências ABNT (Cena 12)
    ============================================================================ */
 
 (function () {
@@ -21,9 +21,12 @@
         "04. QR Code — Pedidos ao Vivo",
         "05. Colapso da Chapa (KDS)",
         "06. Personagens & Conflito",
-        "07. As 4 Alternativas + Debate",
-        "08. Arcade & Pergunta Decisória",
-        "09. Fechamento Teórico"
+        "07. O Dilema Gerencial",
+        "08. Alternativas A e B",
+        "09. Alternativas C e D",
+        "10. Teste do Arcade MatchBurger",
+        "11. Decisão & Votação ao Vivo",
+        "12. Fechamento Teórico"
     ];
 
     const deck = document.getElementById('deck-container');
@@ -31,7 +34,7 @@
     let currentSceneIdx = 0;
 
     // =========================================================================
-    // 1. NAVEGAÇÃO HÍBRIDA (SCROLL + TECLADO + DOCK + MENU DE CENAS)
+    // 1. NAVEGAÇÃO HÍBRIDA
     // =========================================================================
     function goToScene(index) {
         const clamped = Math.max(0, Math.min(scenes.length - 1, index));
@@ -82,9 +85,9 @@
         }
     }
 
-    // Observer para animar entrada das cenas e disparar contadores/KDS automaticamente
     let mathAnimated = false;
     let kdsInitialLoaded = false;
+    let votesInitialLoaded = false;
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -101,6 +104,10 @@
                         kdsInitialLoaded = true;
                         fetchLiveKDS();
                     }
+                    if (idx === 10 && !votesInitialLoaded) {
+                        votesInitialLoaded = true;
+                        fetchLiveVotes();
+                    }
                 }
             }
         });
@@ -109,7 +116,6 @@
     scenes.forEach(s => observer.observe(s));
     if (scenes[0]) scenes[0].classList.add('in-view');
 
-    // Atalhos de Teclado (Modo Apresentação)
     document.addEventListener('keydown', (e) => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea') return;
@@ -134,8 +140,6 @@
             goToScene(scenes.length - 1);
         } else if (e.key.toLowerCase() === 'f') {
             toggleFullscreen();
-        } else if (/^[1-9]$/.test(e.key)) {
-            goToScene(parseInt(e.key, 10) - 1);
         }
     });
 
@@ -149,6 +153,7 @@
 
     window.navPrev = () => goToScene(currentSceneIdx - 1);
     window.navNext = () => goToScene(currentSceneIdx + 1);
+    window.goToScene = goToScene;
     window.toggleFullscreen = toggleFullscreen;
 
     // =========================================================================
@@ -180,7 +185,7 @@
     };
 
     // =========================================================================
-    // 3. CENA 02 — GALERIA CINEMATOGRÁFICA DAS FOTOS REAIS
+    // 3. CENA 02 — GALERIA CINEMA
     // =========================================================================
     const GALLERY_ITEMS = [
         {
@@ -225,12 +230,11 @@
     };
 
     // =========================================================================
-    // 4. CENA 03 — CONTADOR ANIMADO + MINI-CONSTRUTOR AO VIVO NO SLIDE
+    // 4. CENA 03 — CONTADOR ANIMADO + MINI-CHAPA AO VIVO
     // =========================================================================
     function animateMathStats() {
         animateCounter('stat-51', 0, 51, 900, v => `${Math.round(v)}`);
         animateCounter('stat-907k', 0, 907200, 1250, v => Math.round(v).toLocaleString('pt-BR'));
-        animateCounter('stat-211t', 0, 211, 1450, v => `+${Math.round(v)} Tri`);
     }
 
     function animateCounter(id, start, end, duration, formatter) {
@@ -246,7 +250,6 @@
         requestAnimationFrame(step);
     }
 
-    // Mini-construtor interativo na Cena 03
     const MINI_LAYERS_SVG = {
         pao: `<svg viewBox="0 0 200 72"><path d="M26,34 L26,48 C26,62 56,70 100,70 C144,70 174,62 174,48 L174,34 Z" fill="#A8520E"/><ellipse cx="100" cy="34" rx="74" ry="18" fill="#F8DFA8" stroke="#D97B22" stroke-width="4"/></svg>`,
         carne: `<svg viewBox="0 0 200 72"><path d="M22,34 L22,50 C22,64 56,70 100,70 C144,70 178,64 178,50 L178,34 Z" fill="#3D1C0C"/><ellipse cx="100" cy="34" rx="78" ry="19" fill="#6B341A"/><path d="M60,26 L84,42 M92,24 L118,44 M124,26 L146,40" stroke="#241208" stroke-width="5" stroke-linecap="round" opacity="0.6"/></svg>`,
@@ -302,7 +305,7 @@
     };
 
     // =========================================================================
-    // 5. CENA 04 — COPIAR LINK DO APP
+    // 5. CENA 04 — COPIAR LINK
     // =========================================================================
     window.copyAppUrl = function () {
         navigator.clipboard?.writeText(APP_PUBLIC_URL).then(() => {
@@ -316,21 +319,30 @@
     };
 
     // =========================================================================
-    // 6. CENA 05 — PAINEL KDS WIDESCREEN AO VIVO (GOOGLE SHEETS + MODO SIMULADO)
+    // 6. CENA 05 — PAINEL KDS AO VIVO (FILTRANDO LINHAS [VOTO]!)
     // =========================================================================
     const SIMULATED_ORDERS = [
-        { num: '#742', nome: 'Ana Clara', total: 68.50, itens: '1x Meu Burger Custom (1x Brioche, 2x Angus 150g, 1x Charque 120g, 2x Q. Marajó, 1x Bacon, 1x Jambú, 1x Onion Rings, 1x Geleia Pimenta)', alerta: '🔴 GARGALO: 55 MINUTOS', hora: 'Agora' },
-        { num: '#319', nome: 'Lucas Silva', total: 74.00, itens: '1x Meu Burger Custom (1x Australiano, 1x Angus 150g, 1x Camarão 100g, 1x Gorgonzola, 1x Cheddar, 1x Bacon, 1x Cebola Caram., 1x Ovo na Chapa, 1x Barbecue)', alerta: '🔴 GARGALO: 55 MINUTOS', hora: 'há 1 min' },
-        { num: '#508', nome: 'Beatriz M.', total: 32.90, itens: '1x Combo Universitário', alerta: '🟢 PADRÃO: 10 MINUTOS', hora: 'há 2 min' },
-        { num: '#884', nome: 'Gabriel P.', total: 63.00, itens: '1x Meu Burger Custom (1x Abóbora, 2x Smash 90g, 1x Coalho Grelhado, 1x Calabresa, 1x Jalapeño, 1x Cebola Crispy, 1x Frita no Lanche, 1x Mai. Alho)', alerta: '🔴 GARGALO: 55 MINUTOS', hora: 'há 2 min' },
-        { num: '#215', nome: 'Camila R.', total: 82.50, itens: '1x Meu Burger Custom (1x Brioche, 1x Cordeiro, 2x Cheddar, 1x Catupiry, 2x Bacon, 1x Jambú, 1x Batata Palha, 1x Mostarda e Mel) | 1x Cupuaçu', alerta: '🔴 GARGALO: 55 MINUTOS', hora: 'há 3 min' },
-        { num: '#601', nome: 'Pedro H.', total: 42.00, itens: '1x O Paraense | 1x Bacuri', alerta: '🟢 PADRÃO: 10 MINUTOS', hora: 'há 4 min' }
+        { num: '#742', nome: 'Ana Clara', total: 68.50, itens: '1x Meu Burger Custom (Brioche, 2x Angus 150g, Charque 120g, 2x Q. Marajó, Bacon, Jambú, Onion Rings, Geleia Pimenta)', alerta: '🔴 GARGALO: 55 MINUTOS', hora: 'Agora', isToday: true },
+        { num: '#319', nome: 'Lucas Silva', total: 74.00, itens: '1x Meu Burger Custom (Australiano, Angus 150g, Camarão 100g, Gorgonzola, Cheddar, Bacon, Cebola Caram., Ovo, Barbecue)', alerta: '🔴 GARGALO: 55 MINUTOS', hora: 'há 1 min', isToday: true },
+        { num: '#508', nome: 'Beatriz M.', total: 32.90, itens: '1x Combo Universitário', alerta: '🟢 PADRÃO: 10 MINUTOS', hora: 'há 2 min', isToday: true },
+        { num: '#884', nome: 'Gabriel P.', total: 63.00, itens: '1x Meu Burger Custom (Abóbora, 2x Smash 90g, Coalho Grelhado, Calabresa, Jalapeño, Cebola Crispy, Frita no Lanche, Mai. Alho)', alerta: '🔴 GARGALO: 55 MINUTOS', hora: 'há 2 min', isToday: true },
+        { num: '#215', nome: 'Camila R.', total: 82.50, itens: '1x Meu Burger Custom (Brioche, Cordeiro, 2x Cheddar, Catupiry, 2x Bacon, Jambú, Batata Palha, Mostarda e Mel) | 1x Cupuaçu', alerta: '🔴 GARGALO: 55 MINUTOS', hora: 'há 3 min', isToday: true },
+        { num: '#601', nome: 'Pedro H.', total: 42.00, itens: '1x O Paraense | 1x Bacuri', alerta: '🟢 PADRÃO: 10 MINUTOS', hora: 'há 4 min', isToday: true }
     ];
 
-    let kdsMode = 'live'; // 'live' | 'sim'
-    let kdsFilter = 'all'; // 'all' | 'gargalo' | 'padrao'
+    let kdsMode = 'live';
+    let kdsFilter = 'all';
+    let kdsOnlyToday = false;
     let cachedLiveOrders = [];
     let autoRefreshTimer = null;
+
+    function isSameLocalDay(dateObj) {
+        if (!dateObj || isNaN(dateObj.getTime())) return true;
+        const now = new Date();
+        return dateObj.getFullYear() === now.getFullYear()
+            && dateObj.getMonth() === now.getMonth()
+            && dateObj.getDate() === now.getDate();
+    }
 
     function parseBRL(val) {
         if (typeof val === 'number') return val;
@@ -342,11 +354,15 @@
         return 'R$ ' + Number(num || 0).toFixed(2).replace('.', ',');
     }
 
-    function normalizeSheetRows(rows) {
+    function normalizeSheetOrders(rows) {
         const list = [];
         rows.slice().reverse().forEach(row => {
             if (!row[1] || row[1] === 'Nome do Cliente') return;
             const rawNome = String(row[1]);
+            const alerta = String(row[4] || '');
+            // Ignora votos do Conselho para manter o KDS 100% limpo
+            if (alerta.includes('VOTO_DECISAO') || rawNome.startsWith('[VOTO]')) return;
+
             let num = '#---';
             let nome = rawNome;
             const m = rawNome.match(/^\[(#\d+)\]\s*(.*)$/);
@@ -361,18 +377,21 @@
                 nome,
                 total: parseBRL(row[2]),
                 itens: String(row[3] || ''),
-                alerta: String(row[4] || ''),
-                hora
+                alerta,
+                hora,
+                isToday: isSameLocalDay(d)
             });
         });
         return list;
     }
 
-    function renderKDS(orders) {
+    function renderKDS(rawOrders) {
         const grid = document.getElementById('kds-cards-grid');
         const dot = document.getElementById('kds-live-dot');
         const statusTxt = document.getElementById('kds-status-text');
         if (!grid) return;
+
+        const orders = (kdsMode === 'live' && kdsOnlyToday) ? rawOrders.filter(o => o.isToday) : rawOrders;
 
         const total = orders.length;
         const gargalos = orders.filter(o => o.alerta.includes('GARGALO')).length;
@@ -389,7 +408,7 @@
         if (statusTxt) {
             statusTxt.innerText = kdsMode === 'sim'
                 ? 'MODO SIMULAÇÃO (EXEMPLO DE SEXTA-FEIRA DE PICO)'
-                : `CONECTADO AO VIVO AO GOOGLE SHEETS • ${total} COMANDA(S)`;
+                : `AO VIVO NO GOOGLE SHEETS${kdsOnlyToday ? ' (APENAS HOJE)' : ''} • ${total} COMANDA(S)`;
         }
 
         const filtered = orders.filter(o => {
@@ -399,7 +418,7 @@
         });
 
         if (filtered.length === 0) {
-            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:34px 12px; color:#94A3B8; font-weight:700; font-size:0.9rem;">Nenhum pedido neste filtro ainda. Peça à turma para escanear o QR Code ou ative o <b>Modo Simulado</b>!</div>`;
+            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 12px; color:#94A3B8; font-weight:700; font-size:0.9rem;">Nenhum pedido neste filtro ainda. Peça à turma para escanear o QR Code ou ative o <b>Modo Simulado</b>!</div>`;
             return;
         }
 
@@ -432,11 +451,11 @@
         fetch(API_URL)
             .then(r => r.json())
             .then(data => {
-                cachedLiveOrders = normalizeSheetRows(data);
+                cachedLiveOrders = normalizeSheetOrders(data);
                 renderKDS(cachedLiveOrders);
             })
             .catch(() => {
-                if (statusTxt) statusTxt.innerText = 'SEM CONEXÃO COM A PLANILHA — EXIBINDO MODO SIMULADO DE SEGURANÇA';
+                if (statusTxt) statusTxt.innerText = 'SEM CONEXÃO — EXIBINDO MODO SIMULADO DE SEGURANÇA';
                 kdsMode = 'sim';
                 updateKdsModeButtons();
                 renderKDS(SIMULATED_ORDERS);
@@ -451,6 +470,15 @@
             updateKdsModeButtons();
             renderKDS(SIMULATED_ORDERS);
         }
+    };
+
+    window.toggleKdsToday = function (btn) {
+        kdsOnlyToday = !kdsOnlyToday;
+        btn.classList.toggle('active', kdsOnlyToday);
+        btn.innerHTML = kdsOnlyToday
+            ? '<i class="fa-solid fa-calendar-day"></i> Só Hoje: ON'
+            : '<i class="fa-solid fa-calendar-day"></i> Só Hoje: OFF';
+        renderKDS(kdsMode === 'sim' ? SIMULATED_ORDERS : cachedLiveOrders);
     };
 
     function updateKdsModeButtons() {
@@ -487,7 +515,7 @@
     };
 
     // =========================================================================
-    // 7. CENA 06 — PERSONAGENS (FOCO CLICÁVEL)
+    // 7. CENA 06 — PERSONAGENS
     // =========================================================================
     window.focusCharacter = function (card) {
         document.querySelectorAll('.char-card').forEach(c => c.classList.remove('active'));
@@ -495,66 +523,7 @@
     };
 
     // =========================================================================
-    // 8. CENA 07 — AS 4 ALTERNATIVAS + MODO DEBATE AO VIVO (VOTAÇÃO & COROA)
-    // =========================================================================
-    const debateVotes = { A: 0, B: 0, C: 0, D: 0 };
-    let debateOn = false;
-
-    window.selectAltCard = function (card) {
-        document.querySelectorAll('.alt-card').forEach(c => c.classList.remove('selected-alt'));
-        card.classList.add('selected-alt');
-    };
-
-    window.toggleDebateMode = function () {
-        debateOn = !debateOn;
-        const grid = document.getElementById('alt-grid');
-        const btn = document.getElementById('btn-debate-mode');
-        const resetBtn = document.getElementById('btn-reset-votes');
-        if (grid) grid.classList.toggle('debate-active', debateOn);
-        if (btn) {
-            btn.classList.toggle('active', debateOn);
-            btn.innerHTML = debateOn
-                ? '<i class="fa-solid fa-gavel"></i> Modo Debate: ATIVO'
-                : '<i class="fa-solid fa-gavel"></i> Ativar Modo Debate';
-        }
-        if (resetBtn) resetBtn.style.display = debateOn ? 'inline-flex' : 'none';
-    };
-
-    window.voteAlt = function (key, delta, e) {
-        if (e) e.stopPropagation();
-        debateVotes[key] = Math.max(0, (debateVotes[key] || 0) + delta);
-        updateVoteBars();
-    };
-
-    window.resetDebateVotes = function () {
-        ['A', 'B', 'C', 'D'].forEach(k => debateVotes[k] = 0);
-        document.querySelectorAll('.alt-card').forEach(c => c.classList.remove('winner-alt'));
-        updateVoteBars();
-    };
-
-    window.crownAlt = function (key, e) {
-        if (e) e.stopPropagation();
-        const target = document.getElementById(`alt-card-${key}`);
-        const already = target && target.classList.contains('winner-alt');
-        document.querySelectorAll('.alt-card').forEach(c => c.classList.remove('winner-alt'));
-        if (!already && target) target.classList.add('winner-alt');
-    };
-
-    function updateVoteBars() {
-        const total = Object.values(debateVotes).reduce((a, b) => a + b, 0);
-        ['A', 'B', 'C', 'D'].forEach(k => {
-            const countEl = document.getElementById(`vote-count-${k}`);
-            const pctEl = document.getElementById(`vote-pct-${k}`);
-            const barEl = document.getElementById(`vote-bar-${k}`);
-            const pct = total > 0 ? Math.round((debateVotes[k] / total) * 100) : 0;
-            if (countEl) countEl.innerText = debateVotes[k];
-            if (pctEl) pctEl.innerText = `${pct}%`;
-            if (barEl) barEl.style.width = `${pct}%`;
-        });
-    }
-
-    // =========================================================================
-    // 9. CENA 08 — LIBERAÇÃO AO VIVO DO ARCADE MATCHBURGER
+    // 8. CENA 10 — LIBERAÇÃO DO ARCADE MATCHBURGER
     // =========================================================================
     let arcadeUnlocked = false;
     window.toggleArcadeUnlock = function () {
@@ -565,28 +534,184 @@
         if (panel) panel.classList.toggle('unlocked', arcadeUnlocked);
         if (statusText) {
             statusText.innerHTML = arcadeUnlocked
-                ? '<strong style="color:#6EE7B7;">🟢 LIBERADO PARA A TURMA!</strong><span style="display:block;font-size:0.74rem;color:#D1FAE5;">Podem testar o Bolão e os 5 mini-games no celular agora!</span>'
-                : '<strong style="color:#FCA5A5;">🔴 AGUARDANDO LIBERAÇÃO</strong><span style="display:block;font-size:0.74rem;color:#CBD5E1;">Clique ao lado no momento da Etapa 5</span>';
+                ? '<strong style="color:#6EE7B7;">🟢 ARCADE LIBERADO PARA A TURMA!</strong><span style="display:block;font-size:0.78rem;color:#D1FAE5;">Podem jogar o Bolão do Atraso e os 5 mini-games no celular agora!</span>'
+                : '<strong style="color:#FCA5A5;">🔴 AGUARDANDO SINAL DA EQUIPE</strong><span style="display:block;font-size:0.78rem;color:#CBD5E1;">Clique ao lado para dar o sinal verde no telão</span>';
         }
         if (btn) {
             btn.innerHTML = arcadeUnlocked
-                ? '<i class="fa-solid fa-lock-open"></i> Liberado!'
+                ? '<i class="fa-solid fa-lock-open"></i> Arcade Liberado!'
                 : '<i class="fa-solid fa-gamepad"></i> Liberar Arcade Agora';
         }
     };
 
     // =========================================================================
-    // 10. CENA 09 — FOCO NAS QUESTÕES DE DISCUSSÃO
+    // 9. CENA 11 — VOTAÇÃO DO CONSELHO AO VIVO (CELULAR -> GOOGLE SHEETS -> TELÃO)
     // =========================================================================
+    const manualVotes = { A: 0, B: 0, C: 0, D: 0 };
+    let sheetVotes = { A: 0, B: 0, C: 0, D: 0 };
+    let voterFeed = [];
+    let voteOnlyToday = false;
+    let voteAutoTimer = null;
+
+    function parseSheetVotes(rows) {
+        // Deduplica por nome do aluno (mantendo sempre o ÚLTIMO voto do aluno caso ele mude de ideia)
+        const latestByVoter = new Map();
+
+        rows.forEach(row => {
+            if (!row[1]) return;
+            const rawNome = String(row[1]);
+            const alerta = String(row[4] || '');
+            const itens = String(row[3] || '');
+            if (!alerta.includes('VOTO_DECISAO') && !rawNome.startsWith('[VOTO]')) return;
+
+            const d = new Date(row[0]);
+            if (voteOnlyToday && !isSameLocalDay(d)) return;
+
+            const voterName = rawNome.replace(/^\[VOTO\]\s*/i, '').trim() || 'Anônimo';
+            const matchAlt = itens.match(/ALT_([ABCD])/i);
+            if (!matchAlt) return;
+            const altKey = matchAlt[1].toUpperCase();
+            const hora = !isNaN(d.getTime()) ? d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+
+            latestByVoter.set(voterName.toLowerCase(), {
+                name: voterName,
+                alt: altKey,
+                hora
+            });
+        });
+
+        const counts = { A: 0, B: 0, C: 0, D: 0 };
+        const feed = [];
+        latestByVoter.forEach(v => {
+            counts[v.alt] = (counts[v.alt] || 0) + 1;
+            feed.push(v);
+        });
+        feed.reverse();
+        return { counts, feed };
+    }
+
+    function renderLiveVotes() {
+        const totals = {
+            A: sheetVotes.A + manualVotes.A,
+            B: sheetVotes.B + manualVotes.B,
+            C: sheetVotes.C + manualVotes.C,
+            D: sheetVotes.D + manualVotes.D
+        };
+        const grandTotal = totals.A + totals.B + totals.C + totals.D;
+
+        const totalBadge = document.getElementById('live-votes-total');
+        if (totalBadge) totalBadge.innerText = `${grandTotal} voto${grandTotal === 1 ? '' : 's'}`;
+
+        ['A', 'B', 'C', 'D'].forEach(k => {
+            const pct = grandTotal > 0 ? Math.round((totals[k] / grandTotal) * 100) : 0;
+            const cEl = document.getElementById(`lv-count-${k}`);
+            const pEl = document.getElementById(`lv-pct-${k}`);
+            const bEl = document.getElementById(`lv-bar-${k}`);
+            if (cEl) cEl.innerText = totals[k];
+            if (pEl) pEl.innerText = `${pct}%`;
+            if (bEl) bEl.style.width = `${pct}%`;
+        });
+
+        const feedEl = document.getElementById('voter-feed-list');
+        if (feedEl) {
+            if (voterFeed.length === 0) {
+                feedEl.innerHTML = `<div style="text-align:center; padding:24px 10px; color:#94A3B8; font-size:0.8rem; font-weight:600;">Aguardando votos dos celulares da turma...<br><span style="font-size:0.72rem; color:#64748B;">(No app, role abaixo do Arcade MatchBurger!)</span></div>`;
+            } else {
+                const colors = { A: '#94A3B8', B: '#F87171', C: '#FBBF24', D: '#34D399' };
+                feedEl.innerHTML = voterFeed.map(v => `
+                    <div class="voter-chip">
+                        <strong style="color:#F8FAFC; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${v.name}</strong>
+                        <span style="display:flex; align-items:center; gap:6px; shrink:0;">
+                            <span style="background:rgba(255,255,255,0.08); color:${colors[v.alt]}; font-weight:900; padding:2px 8px; border-radius:6px;">ALT ${v.alt}</span>
+                            <small style="color:#64748B;">${v.hora}</small>
+                        </span>
+                    </div>`).join('');
+            }
+        }
+    }
+
+    window.fetchLiveVotes = function () {
+        const st = document.getElementById('votes-sync-label');
+        if (st) st.innerText = 'Atualizando votos da planilha...';
+
+        fetch(API_URL)
+            .then(r => r.json())
+            .then(data => {
+                const parsed = parseSheetVotes(data);
+                sheetVotes = parsed.counts;
+                voterFeed = parsed.feed;
+                renderLiveVotes();
+                if (st) st.innerText = `Conectado ao vivo (${voterFeed.length} via celular${voteOnlyToday ? ' hoje' : ''})`;
+            })
+            .catch(() => {
+                if (st) st.innerText = 'Sem conexão — use os botões + / − manuais ao lado';
+                renderLiveVotes();
+            });
+    };
+
+    window.toggleVotesAutoRefresh = function (btn) {
+        if (voteAutoTimer) {
+            clearInterval(voteAutoTimer);
+            voteAutoTimer = null;
+            btn.classList.remove('active');
+            btn.innerHTML = '<i class="fa-solid fa-satellite-dish"></i> Tempo Real 5s: OFF';
+        } else {
+            fetchLiveVotes();
+            voteAutoTimer = setInterval(fetchLiveVotes, 5000);
+            btn.classList.add('active');
+            btn.innerHTML = '<i class="fa-solid fa-satellite-dish fa-beat"></i> Tempo Real 5s: ON';
+        }
+    };
+
+    window.toggleVotesToday = function (btn) {
+        voteOnlyToday = !voteOnlyToday;
+        btn.classList.toggle('active', voteOnlyToday);
+        btn.innerHTML = voteOnlyToday
+            ? '<i class="fa-solid fa-calendar-day"></i> Só Hoje: ON'
+            : '<i class="fa-solid fa-calendar-day"></i> Só Hoje: OFF';
+        fetchLiveVotes();
+    };
+
+    window.adjustManualVote = function (key, delta) {
+        const nextTotal = sheetVotes[key] + manualVotes[key] + delta;
+        if (nextTotal < 0) return;
+        manualVotes[key] += delta;
+        renderLiveVotes();
+    };
+
+    window.resetManualVotes = function () {
+        ['A', 'B', 'C', 'D'].forEach(k => manualVotes[k] = 0);
+        document.querySelectorAll('.live-alt-row').forEach(r => r.classList.remove('winner-alt'));
+        renderLiveVotes();
+    };
+
+    window.crownLiveAlt = function (key) {
+        const target = document.getElementById(`lv-row-${key}`);
+        const already = target && target.classList.contains('winner-alt');
+        document.querySelectorAll('.live-alt-row').forEach(r => r.classList.remove('winner-alt'));
+        if (!already && target) target.classList.add('winner-alt');
+    };
+
+    // =========================================================================
+    // 10. CENA 12 — ABAS DE FECHAMENTO & QUESTÕES CLICÁVEIS
+    // =========================================================================
+    window.switchClosingTab = function (tabId, btn) {
+        document.querySelectorAll('.closing-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.closing-tab-pane').forEach(p => p.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        const pane = document.getElementById(tabId);
+        if (pane) pane.classList.add('active');
+    };
+
     window.focusQuestion = function (card) {
         const isFocused = card.classList.contains('focused');
         document.querySelectorAll('.q-card').forEach(q => q.classList.remove('focused'));
         if (!isFocused) card.classList.add('focused');
     };
 
-    // INIT
     document.addEventListener('DOMContentLoaded', () => {
         buildDockDotsAndMenu();
         renderMiniStack();
+        renderLiveVotes();
     });
 })();
